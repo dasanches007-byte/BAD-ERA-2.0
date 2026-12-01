@@ -12,10 +12,11 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 ## Where it goes
 
-- **Theme:** the store's unpublished `Horizon` theme
-  (`gid://shopify/OnlineStoreTheme/190577082451`). The live theme is `Drive`.
-  Shopify lets an app edit only unpublished themes, and never publish one:
-  the owner previews it and presses **Publish** (Online Store → Themes).
+- **Theme:** the store's `Horizon` theme
+  (`gid://shopify/OnlineStoreTheme/190577082451`), live since the owner
+  published it in November 2026 (`Drive` is kept, unpublished). An edit to it
+  is saved as a version in the theme's history and reaches customers only
+  when it is published, which is the owner's decision every time.
 - **Images**, already in the store's Files (uploaded 13 Nov 2026 from
   badera.world): `bad-era-primary-white.png`, `bad-era-primary-black.png`,
   `bad-secondary-white.png`, `bad-secondary-black.png`, `bad-era-icon.png`,
@@ -34,13 +35,13 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 | File | Change |
 |---|---|
-| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the footer's cement and the stitched seam on the hero, statement slab and footer, found by section id (`[id$='__hero_bad_era']`…) |
+| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the footer's cement and the stitched seam on the hero, statement slab and footer, found by section id (`[id$='__hero_bad_era']`…); the floating logo on the home hero |
 | `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet |
 | `layout/theme.liquid` | Two lines: renders `bad-era-styles` last in `<head>`, so its overrides win |
 | `config/settings_data.json` | Palette near-black / bone / steel / hairline; BAD logo (white, black inverse); favicon; uppercase headings; pill buttons, variants and badges; square cards and inputs. The `Horizon` preset is kept untouched |
 | `sections/header-group.json` | Announcement "Limited drops. Quality over quantity."; uppercase menu; no country/language pickers; header transparent over the home hero |
 | `sections/footer-group.json` | Footer (cement and seam come from `bad-era.css`) with the site's newsletter wording and the full BAD ERA lockup across the width; social links EMPTY (the owner's to give), no "Powered by Shopify" |
-| `templates/index.json` | Hero (cement, the BAD ERA lockup as an image, Shop now, stitched seam) → cement statement slab "Step in your era." (the owner's words) in bone with Shop the collection → Featured drops, three across on a computer and one per row on a phone |
+| `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, floating, Shop now, stitched seam) → cement statement slab "Step in your era." (the owner's words) in bone with Shop the collection → Featured drops, three across on a computer and one per row on a phone |
 
 The wording is the site's approved wording. "Fast & reliable shipping" was
 left out on purpose: made-to-order pieces take days to produce, so it would be
@@ -73,6 +74,17 @@ show there. The seam now hangs on `.section` and the image fills the slab
 (1280×480 and 390×506 measured against Horizon's own rules). The heading is the
 owner's "Step in your era.", taken from the theme editor. The portrait the owner
 uploaded to Files at 17:30 that day is left in Files, unused.
+
+**Floating logo, 1 Dec 2026 (owner's request).** The BAD ERA lockup on the
+home hero rises and settles slowly: 14px on a computer, 8px on a phone, over
+six seconds, eased, never a bounce. Only the image moves; the artwork gets no
+shadow, glow, tilt or scale. Anyone who asks their device for reduced motion
+sees it still. Measured in a browser: the rise follows the curve and is 0
+throughout with reduced motion. Heading word spaces were widened at the same
+time (`word-spacing: 0.14em`): on the live store "STEP IN YOUR ERA." read as
+"STEPIN YOURERA.". Saved to Horizon as a version awaiting the owner's
+publish. The hero's photograph is the owner's own choice, made in the theme
+editor; `tools/build_index.py` now writes it, so a rebuild keeps it.
 
 Two Shopify limits found while uploading, both worked around in
 `bad-era.css`: a section's Custom CSS may hold at most 500 characters, and its

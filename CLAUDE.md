@@ -978,8 +978,11 @@ replaces them.
 - **The theme lives in `shopify/horizon-bad-era/`**: only the files that
   differ from Shopify's Horizon 4.5.0, plus tools that regenerate and
   validate them against Horizon's schemas. Read its README first.
-- **Edit the unpublished `Horizon` theme only.** Shopify blocks app writes to
-  the live theme and blocks publishing: the owner previews and publishes.
+- **`Horizon` is the live theme** (the owner published it, November 2026).
+  Edits are saved as a version in the theme's history and reach customers only
+  when published, and publishing is the owner's decision, asked every time.
+  The owner also edits it in Shopify's editor: read the store's files before
+  changing one, and carry the owner's choices into the repo copy.
 - **Same rules as the site:** the logos are the uploaded images, never
   typeset; no colour in the design; social links empty until the owner gives
   them; no shipping promise the made-to-order lead time cannot keep.

@@ -31,9 +31,10 @@ hero = {
  },
  "block_order": ["image_lockup", "button_shop"],
  "settings": {
-  "media_type_1": "image", "image_1": "shopify://shop_images/bad-era-cement-wide.webp",
+  # The owner's own photograph, chosen by the owner in the theme editor (Nov 2026).
+  "media_type_1": "image", "image_1": "shopify://shop_images/90F4A3DA-9D69-4D11-B2E3-B934A31F3557.png",
   "media_type_2": "image", "stack_media_on_mobile": False, "custom_mobile_media": True,
-  "media_type_1_mobile": "image", "image_1_mobile": "shopify://shop_images/bad-era-cement.webp",
+  "media_type_1_mobile": "image", "image_1_mobile": "shopify://shop_images/90F4A3DA-9D69-4D11-B2E3-B934A31F3557.png",
   "media_type_2_mobile": "image", "link": "", "open_in_new_tab": False,
   "content_direction": "column", "vertical_on_mobile": True, "horizontal_alignment": "center",
   "vertical_alignment": "center", "align_baseline": False,

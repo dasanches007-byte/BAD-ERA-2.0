@@ -47,6 +47,9 @@ h4,
   font-stretch: 62%;
   font-feature-settings: normal;
   letter-spacing: -0.012em;
+  /* The condensed face's space is narrow: without this, "STEP IN YOUR ERA."
+     reads as "STEPIN YOURERA." (seen on the live store, 1 Dec 2026). */
+  word-spacing: 0.14em;
 }
 
 h1,
@@ -131,6 +134,37 @@ button.shopify-payment-button__button--unbranded {
   [id$='__statement_bad_era'] .section::after,
   [id$='__footer_m9NzUG'] .section-background::after {
     inset: 22px;
+  }
+}
+
+/* --- The floating logo ----------------------------------------------------
+   The owner's request (1 Dec 2026): the BAD ERA lockup on the home hero
+   hovers, rising and settling slowly over the photograph. Motion only: the
+   artwork is never changed (no shadow, glow, tilt or scale), and it moves
+   as one piece. Slow and even, never a bounce. Anyone who asks for reduced
+   motion sees it still. */
+@keyframes bad-era-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, var(--bad-era-float-rise), 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [id$='__hero_bad_era'] .image-block__image {
+    --bad-era-float-rise: -8px;
+    animation: bad-era-float 6s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 750px) {
+  [id$='__hero_bad_era'] .image-block__image {
+    --bad-era-float-rise: -14px;
   }
 }
 
