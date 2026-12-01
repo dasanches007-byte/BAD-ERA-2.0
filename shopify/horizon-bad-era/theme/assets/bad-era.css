@@ -139,25 +139,40 @@ button.shopify-payment-button__button--unbranded {
 
 /* --- The floating logo ----------------------------------------------------
    The owner's request (1 Dec 2026): the BAD ERA lockup on the home hero
-   hovers, rising and settling slowly over the photograph. Motion only: the
-   artwork is never changed (no shadow, glow, tilt or scale), and it moves
-   as one piece. Slow and even, never a bounce. Anyone who asks for reduced
-   motion sees it still. */
-@keyframes bad-era-float {
+   floats and turns gently in space, like a sign hanging in the air ("Tilt in
+   space", option 1 of the 3D previews the owner chose from). Turning the
+   logo a few degrees is the owner's own exception to "never slant", for this
+   motion only. The artwork itself is never changed: no depth, shadow, glow
+   or scale, and it moves as one piece. Slow and even, never a bounce. Anyone
+   who asks for reduced motion sees it still and flat. */
+@keyframes bad-era-float-tilt {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(-12deg);
+  }
+
+  25% {
+    transform: translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(5deg) rotateY(0deg);
   }
 
   50% {
-    transform: translate3d(0, var(--bad-era-float-rise), 0);
+    transform: translate3d(0, var(--bad-era-float-rise), 0) rotateX(0deg) rotateY(12deg);
+  }
+
+  75% {
+    transform: translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(-5deg) rotateY(0deg);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  [id$='__hero_bad_era'] .image-block {
+    perspective: 1400px;
+  }
+
   [id$='__hero_bad_era'] .image-block__image {
     --bad-era-float-rise: -8px;
-    animation: bad-era-float 6s ease-in-out infinite;
+    transform-origin: 50% 50%;
+    animation: bad-era-float-tilt 8s ease-in-out infinite;
     will-change: transform;
   }
 }

@@ -986,6 +986,12 @@ replaces them.
 - **Same rules as the site:** the logos are the uploaded images, never
   typeset; no colour in the design; social links empty until the owner gives
   them; no shipping promise the made-to-order lead time cannot keep.
+- **The home hero's logo floats and tilts in space** (owner's choice, 1 Dec
+  2026, from 3D previews: "Tilt in space"). Turning it up to 12° is the
+  owner's own exception to "never slant", for this motion on the Shopify hero
+  only. The artwork stays untouched (no depth, shadow, glow or scale) and
+  reduced motion keeps it still and flat. Do not add depth or effects, or
+  carry the tilt elsewhere, without the owner asking.
 - **Products are created inside the fulfillment app** (Apliiq / Tapstitch /
   Printful) so each order reaches the manufacturer; never hand-made in Shopify.
 - The Toji-style fitted heavyweight tee is not available on demand (heavy

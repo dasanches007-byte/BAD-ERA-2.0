@@ -75,13 +75,17 @@ show there. The seam now hangs on `.section` and the image fills the slab
 owner's "Step in your era.", taken from the theme editor. The portrait the owner
 uploaded to Files at 17:30 that day is left in Files, unused.
 
-**Floating logo, 1 Dec 2026 (owner's request).** The BAD ERA lockup on the
-home hero rises and settles slowly: 14px on a computer, 8px on a phone, over
-six seconds, eased, never a bounce. Only the image moves; the artwork gets no
-shadow, glow, tilt or scale. Anyone who asks their device for reduced motion
-sees it still. Measured in a browser: the rise follows the curve and is 0
-throughout with reduced motion. Heading word spaces were widened at the same
-time (`word-spacing: 0.14em`): on the live store "STEP IN YOUR ERA." read as
+**Floating logo, 1 Dec 2026 (owner's request, then the owner's choice of
+"Tilt in space" from 3D previews).** The BAD ERA lockup on the home hero
+floats and turns gently in space over eight seconds: it rises 14px on a
+computer (8px on a phone) and turns up to 12° left and right and 5° forward
+and back, eased, never a bounce. Turning the logo is the owner's own
+exception to "never slant", for this motion only: the artwork gets no depth,
+shadow, glow or scale, and anyone who asks their device for reduced motion
+sees it still and flat. Measured in a browser from the exact stylesheet.
+Shopify's screenshot tool freezes animation, so its pictures show the logo
+still. Heading word spaces were widened the same day
+(`word-spacing: 0.14em`): on the live store "STEP IN YOUR ERA." read as
 "STEPIN YOURERA.". Saved to Horizon as a version awaiting the owner's
 publish. The hero's photograph is the owner's own choice, made in the theme
 editor; `tools/build_index.py` now writes it, so a rebuild keeps it.
