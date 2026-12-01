@@ -27,14 +27,18 @@ hero = {
      "width": "custom", "custom_width": 62, "width_mobile": "custom", "custom_width_mobile": 86, "height": "fit",
      "border": "none", "border_width": 1, "border_opacity": 100, "border_radius": 0,
      "padding-block-start": 0, "padding-block-end": 0, "padding-inline-start": 0, "padding-inline-end": 0}, "blocks": {}},
-  "button_shop": button("Shop now", "shopify://collections/shop-all", "button"),
+  # The owner's word (theme editor, 1 Dec 2026).
+  "button_shop": button("enter", "shopify://collections/shop-all", "button"),
  },
  "block_order": ["image_lockup", "button_shop"],
  "settings": {
-  # The owner's own photograph, chosen by the owner in the theme editor (Nov 2026).
-  "media_type_1": "image", "image_1": "shopify://shop_images/90F4A3DA-9D69-4D11-B2E3-B934A31F3557.png",
+  # The owner's own photograph, chosen by the owner in the theme editor (1 Dec 2026).
+  # The video is the owner's too, picked but not switched on (media type: image).
+  "media_type_1": "image", "image_1": "shopify://shop_images/IMG_9779.jpg",
+  "video_1": "shopify://files/videos/copy_28C6C9CC-FC5A-4DE2-8988-582CA54A9775.mov",
   "media_type_2": "image", "stack_media_on_mobile": False, "custom_mobile_media": True,
-  "media_type_1_mobile": "image", "image_1_mobile": "shopify://shop_images/90F4A3DA-9D69-4D11-B2E3-B934A31F3557.png",
+  "media_type_1_mobile": "image", "image_1_mobile": "shopify://shop_images/IMG_9779.jpg",
+  "video_1_mobile": "shopify://files/videos/copy_28C6C9CC-FC5A-4DE2-8988-582CA54A9775.mov",
   "media_type_2_mobile": "image", "link": "", "open_in_new_tab": False,
   "content_direction": "column", "vertical_on_mobile": True, "horizontal_alignment": "center",
   "vertical_alignment": "center", "align_baseline": False,
@@ -46,9 +50,10 @@ hero = {
 statement = {
  "type": "section", "name": "t:names.section",
  "blocks": {
-  # The owner's words (13 Nov 2026), bone on the cement.
-  "text_statement": text("<h2>Step in your era.</h2>", "h1", text_color="#f4f1ea"),
-  "button_collection": button("Shop the collection", "shopify://collections/shop-all", "button-custom",
+  # The owner's slab (theme editor, 1 Dec 2026): no heading, the 3-pack photo,
+  # one button to that product.
+  "text_statement": text("", "h1", text_color="#f4f1ea"),
+  "button_collection": button("3 pack perfect Tee", "shopify://products/3-pack-perfect-tee-s", "button-custom",
                               custom_button_text="#f4f1ea", custom_button_border="#f4f1ea"),
  },
  "block_order": ["text_statement", "button_collection"],
@@ -59,8 +64,8 @@ statement = {
   "gap": 32, "section_width": "full-width", "section_height": "large", "section_height_custom": 60,
   # The owner's cement (owner's request, 13 Nov 2026), shade gathering at the bottom.
   "background_media": "image", "background_color": "#2d2d2d",
-  "background_image": "shopify://shop_images/bad-era-cement-wide.webp", "background_image_position": "cover",
-  "toggle_overlay": True, "overlay_color": "#0000004d", "overlay_style": "gradient", "gradient_direction": "to top",
+  "background_image": "shopify://shop_images/BAD_Three_Pack_Transparent.webp", "background_image_position": "cover",
+  "toggle_overlay": True, "overlay_color": "#cfcfcf", "overlay_style": "gradient", "gradient_direction": "to top",
   "border": "none", "border_width": 1, "border_opacity": 100, "border_radius": 0,
   "padding-block-start": 96, "padding-block-end": 96}}
 

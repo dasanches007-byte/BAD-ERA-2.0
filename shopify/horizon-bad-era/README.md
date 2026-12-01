@@ -41,7 +41,7 @@ are kept here, in `theme/`, at the paths they have in the theme.
 | `config/settings_data.json` | Palette near-black / bone / steel / hairline; BAD logo (white, black inverse); favicon; uppercase headings; pill buttons, variants and badges; square cards and inputs. The `Horizon` preset is kept untouched |
 | `sections/header-group.json` | Announcement "Limited drops. Quality over quantity."; uppercase menu; no country/language pickers; header transparent over the home hero |
 | `sections/footer-group.json` | Footer (cement and seam come from `bad-era.css`) with the site's newsletter wording and the full BAD ERA lockup across the width; social links EMPTY (the owner's to give), no "Powered by Shopify" |
-| `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, floating, Shop now, stitched seam) → cement statement slab "Step in your era." (the owner's words) in bone with Shop the collection → Featured drops, three across on a computer and one per row on a phone |
+| `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, floating and tilting, "enter", stitched seam) → the owner's 3-pack slab with one button to that product → Featured drops, three across on a computer and one per row on a phone |
 
 The wording is the site's approved wording. "Fast & reliable shipping" was
 left out on purpose: made-to-order pieces take days to produce, so it would be
@@ -89,6 +89,25 @@ still. Heading word spaces were widened the same day
 "STEPIN YOURERA.". Saved to Horizon as a version awaiting the owner's
 publish. The hero's photograph is the owner's own choice, made in the theme
 editor; `tools/build_index.py` now writes it, so a rebuild keeps it.
+
+**The working copy can be older than the live theme (found 1 Dec 2026).**
+`theme_bash` edits a copy of the theme that is NOT refreshed when the owner
+saves in Shopify's editor: the tilt was built while the owner was changing the
+home page, so the copy and `theme_screenshot` (which renders the copy) still
+showed the old colour photo and "Shop now". What a commit sends to the store
+is only the files it changed (`awaitingPublish` listed `assets/bad-era.css`
+alone), so the owner's newer home page was never at risk; but previews built
+from the copy were. Before showing or committing anything: list the live
+theme's files with GraphQL (`theme.files`, `updatedAt` and `checksumMd5`),
+compare with the copy, and preview from the live content. Never copy an
+owner's file into the copy by hand to "sync" it: a near-copy would join the
+commit and overwrite their file on publish.
+
+The owner's home page as of 1 Dec 2026 (carried into `tools/build_index.py`):
+the hero is their black-and-white photograph (`IMG_9779.jpg`) with the button
+"enter"; the statement slab has no heading, their 3-pack photograph
+(`BAD_Three_Pack_Transparent.webp`) under a grey gradient, and one button,
+"3 pack perfect Tee", to that product.
 
 Two Shopify limits found while uploading, both worked around in
 `bad-era.css`: a section's Custom CSS may hold at most 500 characters, and its

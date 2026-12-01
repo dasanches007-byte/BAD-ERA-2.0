@@ -982,7 +982,11 @@ replaces them.
   Edits are saved as a version in the theme's history and reach customers only
   when published, and publishing is the owner's decision, asked every time.
   The owner also edits it in Shopify's editor: read the store's files before
-  changing one, and carry the owner's choices into the repo copy.
+  changing one, and carry the owner's choices into the repo copy. The
+  `theme_bash` working copy is NOT refreshed by the owner's saves, so compare
+  it with the live files (GraphQL `theme.files`) before previewing or
+  committing, and preview from the live content. A commit sends only the
+  files it changed; never hand-copy an owner's file into the working copy.
 - **Same rules as the site:** the logos are the uploaded images, never
   typeset; no colour in the design; social links empty until the owner gives
   them; no shipping promise the made-to-order lead time cannot keep.
