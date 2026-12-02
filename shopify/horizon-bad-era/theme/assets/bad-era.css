@@ -93,8 +93,9 @@ button.shopify-payment-button__button--unbranded {
 }
 
 /* --- Cement slabs and the seam -------------------------------------------
-   The home hero, the statement slab and the footer, found by their section
-   ids (templates/index.json, sections/footer-group.json): a section's id ends
+   The home hero, the products page's photo, the statement slab and the
+   footer, found by their section ids (templates/index.json,
+   templates/collection.json, sections/footer-group.json): a section's id ends
    in `__<its key>`. Shopify's per-section Custom CSS cannot hold these (it
    refuses an empty `content`), so they live here. A stitched line is set in
    from each slab's edge; decoration never takes a click.
@@ -120,6 +121,7 @@ button.shopify-payment-button__button--unbranded {
 
 [id$='__footer_m9NzUG'] .section-background::after,
 [id$='__hero_bad_era'] .hero__container::after,
+[id$='__hero_collection_bad_era'] .hero__container::after,
 [id$='__statement_bad_era'] .section::after {
   content: '';
   position: absolute;
@@ -131,6 +133,7 @@ button.shopify-payment-button__button--unbranded {
 
 @media screen and (min-width: 990px) {
   [id$='__hero_bad_era'] .hero__container::after,
+  [id$='__hero_collection_bad_era'] .hero__container::after,
   [id$='__statement_bad_era'] .section::after,
   [id$='__footer_m9NzUG'] .section-background::after {
     inset: 22px;

@@ -12,11 +12,12 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 ## Where it goes
 
-- **Theme:** the store's `Horizon` theme
-  (`gid://shopify/OnlineStoreTheme/190577082451`), live since the owner
-  published it in November 2026 (`Drive` is kept, unpublished). An edit to it
-  is saved as a version in the theme's history and reaches customers only
-  when it is published, which is the owner's decision every time.
+- **Theme:** `BAD ERA — Entry page`
+  (`gid://shopify/OnlineStoreTheme/191422758995`), a copy of the live
+  `Horizon` made 2 Dec 2026 with the owner's agreement, holding everything
+  below; it goes live when the owner says publish. `Horizon`
+  (`…/190577082451`) is live until then (`Drive` is kept, unpublished).
+  Publishing is the owner's decision every time.
 - **Images**, already in the store's Files (uploaded 13 Nov 2026 from
   badera.world): `bad-era-primary-white.png`, `bad-era-primary-black.png`,
   `bad-secondary-white.png`, `bad-secondary-black.png`, `bad-era-icon.png`,
@@ -89,6 +90,33 @@ still. Heading word spaces were widened the same day
 "STEPIN YOURERA.". Saved to Horizon as a version awaiting the owner's
 publish. The hero's photograph is the owner's own choice, made in the theme
 editor; `tools/build_index.py` now writes it, so a rebuild keeps it.
+
+**Entry page and products page, 2 Dec 2026 (owner's design).** The home page
+is the entry screen alone: the hero with its photo (video on a phone), the
+flickering logo and ENTER, filling the screen; the footer is hidden there
+only (`template.name == 'index'` in the loader), and the 3-pack slab and
+Featured drops are kept but hidden (`"disabled": true`), so the owner can turn
+them back on in the editor. ENTER (Shop all) and the menu's Catalog (all
+products) open the collection template: the owner's black-and-white
+photograph across the top (an image picker, `hero_collection_bad_era`, with
+the stitched seam), then the collection title in the poster voice, filters
+and the grid (`tools/build_collection.py`). Home still leads to the entry
+page. Horizon takes the whole header group off a full-screen hero, but the
+menu row is see-through over it, so on the entry page only the announcement
+bar is taken off; otherwise a strip showed under the hero.
+
+**Why a copy, and what was found on the way.** Publishing Horizon was refused
+by Shopify (`changed_on_shopify`): the `theme_bash` working copy of Horizon
+dated from 17 Nov and held an older home page and settings, and publishing
+it would have overwritten the owner's work. A fresh copy of the live theme
+starts from the owner's current files, so the work was moved there.
+Shopify's `checksumMd5` for JSON files is not the checksum of the file as
+`theme_bash` or GraphQL returns it (a minutes-old copy already differed), so
+compare JSON by content, never by checksum; CSS and Liquid checksums do match
+byte for byte. Stock Horizon's `collection.json` ends its comment and opens
+its JSON on one line (`*/{`): a script that looks for a line starting with
+`{` appended a second template, and the page rendered empty. Parse a JSON
+template whole (`sed '1,/\*\//d' | jq`) before saving.
 
 **Flickering logo, 2 Dec 2026 (owner's choice: "Light up", looping).** The
 hero's BAD ERA lockup flickers like a neon sign: BAD holds, ERA flickers on

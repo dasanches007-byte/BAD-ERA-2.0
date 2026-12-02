@@ -45,3 +45,21 @@
   }
 </style>
 {{ 'bad-era.css' | asset_url | stylesheet_tag }}
+{%- if template.name == 'index' -%}
+  {%- comment -%}
+    The home page is the entry screen alone (owner's choice, 2 Dec 2026): the
+    hero, its flickering logo and ENTER. The footer shows on every other page.
+  {%- endcomment -%}
+  <style>
+    .shopify-section-group-footer-group {
+      display: none;
+    }
+
+    /* The hero fills the screen under the announcement bar. Horizon takes off
+       the whole header group, but the menu row is see-through over the hero,
+       so only the bar is taken off and no strip shows below. */
+    body #header-group:has(> .header-section > #header-component) ~ * .hero-wrapper:first-child {
+      --hero-height-offset: calc(var(--header-group-height, 0px) - var(--header-height, 0px));
+    }
+  </style>
+{%- endif -%}

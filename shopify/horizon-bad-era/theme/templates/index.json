@@ -172,7 +172,8 @@
         "border_radius": 0,
         "padding-block-start": 96,
         "padding-block-end": 96
-      }
+      },
+      "disabled": true
     },
     "product_list_fa6P9H": {
       "type": "product-list",
@@ -358,7 +359,8 @@
         "gap": 28,
         "padding-block-start": 72,
         "padding-block-end": 80
-      }
+      },
+      "disabled": true
     }
   },
   "order": [

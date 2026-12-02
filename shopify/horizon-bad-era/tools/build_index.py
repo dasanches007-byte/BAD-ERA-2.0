@@ -82,6 +82,12 @@ pl["settings"].update({"collection": "shop-all", "columns": 3, "mobile_columns":
                         "columns_gap": 16, "rows_gap": 40, "section_width": "page-width",
                         "padding-block-start": 72, "padding-block-end": 80})
 
+# The home page is the entry screen alone (owner's choice, 2 Dec 2026). The
+# 3-pack slab and Featured drops are kept, hidden, so the owner can switch them
+# back on in the theme editor.
+statement["disabled"] = True
+pl["disabled"] = True
+
 index = {"sections": {"hero_bad_era": hero, "statement_bad_era": statement, "product_list_fa6P9H": pl},
          "order": ["hero_bad_era", "statement_bad_era", "product_list_fa6P9H"]}
 pathlib.Path("templates/index.json").write_text(HEADER + json.dumps(index, indent=2) + "\n")

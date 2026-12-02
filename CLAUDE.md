@@ -978,6 +978,13 @@ replaces them.
 - **The theme lives in `shopify/horizon-bad-era/`**: only the files that
   differ from Shopify's Horizon 4.5.0, plus tools that regenerate and
   validate them against Horizon's schemas. Read its README first.
+- **`BAD ERA — Entry page` (`191422758995`) is the theme to publish next**:
+  a copy of the live `Horizon` (2 Dec 2026, owner's agreement) holding the
+  entry page (the hero alone: photo or phone video, flickering logo, ENTER;
+  no footer) and the products page ENTER and Catalog open (the owner's photo,
+  then the grid). Publish only when the owner says so. If a `theme_bash`
+  working copy is older than the live files, work in a fresh copy instead of
+  hand-syncing; and compare JSON files by content, not `checksumMd5`.
 - **`Horizon` is the live theme** (the owner published it, November 2026).
   Edits are saved as a version in the theme's history and reach customers only
   when published, and publishing is the owner's decision, asked every time.
