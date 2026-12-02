@@ -13,11 +13,11 @@ are kept here, in `theme/`, at the paths they have in the theme.
 ## Where it goes
 
 - **Theme:** `BAD ERA — Entry page`
-  (`gid://shopify/OnlineStoreTheme/191422758995`), a copy of the live
-  `Horizon` made 2 Dec 2026 with the owner's agreement, holding everything
-  below; it goes live when the owner says publish. `Horizon`
-  (`…/190577082451`) is live until then (`Drive` is kept, unpublished).
-  Publishing is the owner's decision every time.
+  (`gid://shopify/OnlineStoreTheme/191422758995`), the live theme since the
+  owner said publish on 2 Dec 2026: a copy of `Horizon` made that day,
+  holding everything below. `Horizon` (`…/190577082451`) is kept,
+  unpublished, as the backup (`Drive` too). Publishing is the owner's
+  decision every time.
 - **Images**, already in the store's Files (uploaded 13 Nov 2026 from
   badera.world): `bad-era-primary-white.png`, `bad-era-primary-black.png`,
   `bad-secondary-white.png`, `bad-secondary-black.png`, `bad-era-icon.png`,
@@ -104,6 +104,14 @@ and the grid (`tools/build_collection.py`). Home still leads to the entry
 page. Horizon takes the whole header group off a full-screen hero, but the
 menu row is see-through over it, so on the entry page only the announcement
 bar is taken off; otherwise a strip showed under the hero.
+
+**The products page photo, 2 Dec 2026 (owner's request).** Centred, the
+tall photograph showed only the chin across the wide slab on a computer. The
+face sits about a third of the way down, so `bad-era.css` moves this photo's
+crop up (`object-position: 50% 28%`), matched by its file name so another
+photo there stays centred. Shopify's Admin API cannot set a photo's focus
+point (no field for it), so this is code; a focus point the owner sets in
+Shopify admin (Files) is written inline by the image tag and takes over.
 
 **Why a copy, and what was found on the way.** Publishing Horizon was refused
 by Shopify (`changed_on_shopify`): the `theme_bash` working copy of Horizon
