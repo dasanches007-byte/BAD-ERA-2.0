@@ -32,13 +32,14 @@ hero = {
  },
  "block_order": ["image_lockup", "button_shop"],
  "settings": {
-  # The owner's own photograph, chosen by the owner in the theme editor (1 Dec 2026).
-  # The video is the owner's too, picked but not switched on (media type: image).
+  # The owner's choices in the theme editor (1 Dec 2026): their black-and-white
+  # photograph on a computer, their blurred night-street video on a phone. The
+  # computer video is picked but not switched on (media type: image).
   "media_type_1": "image", "image_1": "shopify://shop_images/IMG_9779.jpg",
   "video_1": "shopify://files/videos/copy_28C6C9CC-FC5A-4DE2-8988-582CA54A9775.mov",
   "media_type_2": "image", "stack_media_on_mobile": False, "custom_mobile_media": True,
-  "media_type_1_mobile": "image", "image_1_mobile": "shopify://shop_images/IMG_9779.jpg",
-  "video_1_mobile": "shopify://files/videos/copy_28C6C9CC-FC5A-4DE2-8988-582CA54A9775.mov",
+  "media_type_1_mobile": "video", "image_1_mobile": "shopify://shop_images/IMG_9779.jpg",
+  "video_1_mobile": "shopify://files/videos/copy_00A6DCE9-8F85-4855-8843-EE559BB7A7E7.mov",
   "media_type_2_mobile": "image", "link": "", "open_in_new_tab": False,
   "content_direction": "column", "vertical_on_mobile": True, "horizontal_alignment": "center",
   "vertical_alignment": "center", "align_baseline": False,

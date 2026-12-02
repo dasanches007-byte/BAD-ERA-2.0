@@ -996,6 +996,14 @@ replaces them.
   only. The artwork stays untouched (no depth, shadow, glow or scale) and
   reduced motion keeps it still and flat. Do not add depth or effects, or
   carry the tilt elsewhere, without the owner asking.
+- **The home hero's logo flickers** (owner's choice, 2 Dec 2026, "Light up",
+  looping): BAD holds, ERA flickers on beside it and off again, every five
+  seconds. Showing ERA on and off is the owner's own exception, for this hero
+  only. It is the approved lockup cut in two by one rectangle (ERA: right of
+  660px, below 186px of the 863x270 master; no BAD pixel there), never a
+  separate ERA artwork, a typed ERA or a mask image (a mask that fails to
+  load hides the whole logo). At most two darkenings a second; reduced
+  motion shows the full lockup, still.
 - **Products are created inside the fulfillment app** (Apliiq / Tapstitch /
   Printful) so each order reaches the manufacturer; never hand-made in Shopify.
 - The Toji-style fitted heavyweight tee is not available on demand (heavy

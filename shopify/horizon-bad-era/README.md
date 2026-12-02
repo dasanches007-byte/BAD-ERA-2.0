@@ -35,7 +35,7 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 | File | Change |
 |---|---|
-| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the footer's cement and the stitched seam on the hero, statement slab and footer, found by section id (`[id$='__hero_bad_era']`…); the floating logo on the home hero |
+| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the footer's cement and the stitched seam on the hero, statement slab and footer, found by section id (`[id$='__hero_bad_era']`…); the floating, tilting, flickering logo on the home hero |
 | `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet |
 | `layout/theme.liquid` | Two lines: renders `bad-era-styles` last in `<head>`, so its overrides win |
 | `config/settings_data.json` | Palette near-black / bone / steel / hairline; BAD logo (white, black inverse); favicon; uppercase headings; pill buttons, variants and badges; square cards and inputs. The `Horizon` preset is kept untouched |
@@ -90,6 +90,24 @@ still. Heading word spaces were widened the same day
 publish. The hero's photograph is the owner's own choice, made in the theme
 editor; `tools/build_index.py` now writes it, so a rebuild keeps it.
 
+**Flickering logo, 2 Dec 2026 (owner's choice: "Light up", looping).** The
+hero's BAD ERA lockup flickers like a neon sign: BAD holds, ERA flickers on
+beside it, holds, flickers off, every five seconds, on top of the float and
+tilt. It is the approved lockup itself, cut in two by one rectangle: ERA is
+everything right of 660px and below 186px of the 863x270 master, and no BAD
+pixel is there (measured). The hero's image is clipped to BAD and the same
+file, clipped to ERA, is laid over it (`snippets/bad-era-styles.liquid` sets
+the file and the two shapes; `assets/bad-era.css` animates them). The float
+and tilt moved from the image to its box so both parts tilt as one. With ERA
+on, the render matches the still lockup except for edge smoothing (157 pixels
+at a 50% tolerance, all on edges). At most two darkenings in any second.
+Reduced motion: the full lockup, still and flat. Safe by construction: the
+cut applies only while the hero's image is the lockup, and only while the
+lockup is in Files; otherwise the full logo shows. A first version used a
+mask image instead; in a test the mask failed to load and the whole logo
+vanished, so masks are not used. Saved to Horizon as a version awaiting the
+owner's publish.
+
 **The working copy can be older than the live theme (found 1 Dec 2026).**
 `theme_bash` edits a copy of the theme that is NOT refreshed when the owner
 saves in Shopify's editor: the tilt was built while the owner was changing the
@@ -104,8 +122,8 @@ owner's file into the copy by hand to "sync" it: a near-copy would join the
 commit and overwrite their file on publish.
 
 The owner's home page as of 1 Dec 2026 (carried into `tools/build_index.py`):
-the hero is their black-and-white photograph (`IMG_9779.jpg`) with the button
-"enter"; the statement slab has no heading, their 3-pack photograph
+the hero is their black-and-white photograph (`IMG_9779.jpg`) on a computer and
+their blurred night-street video on a phone, with the button "enter"; the statement slab has no heading, their 3-pack photograph
 (`BAD_Three_Pack_Transparent.webp`) under a grey gradient, and one button,
 "3 pack perfect Tee", to that product.
 

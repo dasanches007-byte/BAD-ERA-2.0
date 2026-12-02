@@ -137,48 +137,95 @@ button.shopify-payment-button__button--unbranded {
   }
 }
 
-/* --- The floating logo ----------------------------------------------------
-   The owner's request (1 Dec 2026): the BAD ERA lockup on the home hero
-   floats and turns gently in space, like a sign hanging in the air ("Tilt in
-   space", option 1 of the 3D previews the owner chose from). Turning the
-   logo a few degrees is the owner's own exception to "never slant", for this
-   motion only. The artwork itself is never changed: no depth, shadow, glow
-   or scale, and it moves as one piece. Slow and even, never a bounce. Anyone
-   who asks for reduced motion sees it still and flat. */
+/* --- The floating, flickering logo ----------------------------------------
+   The owner's requests (1-2 Dec 2026). The BAD ERA lockup on the home hero
+   floats and turns gently in space ("Tilt in space"), and flickers like a
+   neon sign ("Light up"): BAD holds, ERA flickers on beside it, holds,
+   flickers off, and it loops every five seconds.
+
+   Both are the owner's own exceptions to the logo rules, for this hero only.
+   The artwork is never changed: no depth, shadow, glow or scale. The flicker
+   is the approved lockup itself, cut in two by one rectangle (see
+   snippets/bad-era-styles.liquid): the hero's image is clipped to BAD, and
+   the same file, clipped to ERA, is laid over it in its own place. No mask
+   image: a mask that fails to load hides the whole element, which a test
+   showed. At most two darkenings in any second, under the three-flash
+   safety limit. Anyone who asks for reduced motion sees the full lockup,
+   still and flat.
+
+   The flicker only applies while the hero's image is the lockup
+   (bad-era-primary-white), so another image there is never cut. Without the
+   lockup in Files the variables are unset: nothing is cut, the full logo
+   shows. */
 @keyframes bad-era-float-tilt {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(-12deg);
+    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg) rotateY(-12deg);
   }
 
   25% {
-    transform: translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(5deg) rotateY(0deg);
+    transform: perspective(1400px) translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(5deg) rotateY(0deg);
   }
 
   50% {
-    transform: translate3d(0, var(--bad-era-float-rise), 0) rotateX(0deg) rotateY(12deg);
+    transform: perspective(1400px) translate3d(0, var(--bad-era-float-rise), 0) rotateX(0deg) rotateY(12deg);
   }
 
   75% {
-    transform: translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(-5deg) rotateY(0deg);
+    transform: perspective(1400px) translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(-5deg) rotateY(0deg);
   }
+}
+
+@keyframes bad-era-flicker-bad {
+  0% { opacity: 1; }
+  32% { opacity: 0.7; }
+  33.5% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes bad-era-flicker-era {
+  0% { opacity: 0; }
+  32% { opacity: 0.7; }
+  35% { opacity: 0; }
+  38% { opacity: 1; }
+  82% { opacity: 0.3; }
+  85% { opacity: 1; }
+  88% { opacity: 0; }
+  100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   [id$='__hero_bad_era'] .image-block {
-    perspective: 1400px;
-  }
-
-  [id$='__hero_bad_era'] .image-block__image {
     --bad-era-float-rise: -8px;
     transform-origin: 50% 50%;
     animation: bad-era-float-tilt 8s ease-in-out infinite;
     will-change: transform;
   }
+
+  [id$='__hero_bad_era'] .image-block:has(> img[src*='bad-era-primary-white']) {
+    position: relative;
+  }
+
+  [id$='__hero_bad_era'] .image-block > img[src*='bad-era-primary-white'] {
+    clip-path: var(--bad-era-lockup-bad, none);
+    animation: bad-era-flicker-bad 5s steps(1, end) infinite;
+  }
+
+  [id$='__hero_bad_era'] .image-block:has(> img[src*='bad-era-primary-white'])::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    aspect-ratio: 863 / 270;
+    background: var(--bad-era-lockup, none) top center / 100% auto no-repeat;
+    clip-path: var(--bad-era-lockup-era, none);
+    opacity: 0;
+    pointer-events: none;
+    animation: bad-era-flicker-era 5s steps(1, end) infinite;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) and (min-width: 750px) {
-  [id$='__hero_bad_era'] .image-block__image {
+  [id$='__hero_bad_era'] .image-block {
     --bad-era-float-rise: -14px;
   }
 }

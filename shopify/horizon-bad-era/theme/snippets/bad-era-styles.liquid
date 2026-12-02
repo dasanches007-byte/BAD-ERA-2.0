@@ -31,6 +31,17 @@
     {%- if images['bad-era-pale-wide.webp'] %}
       --bad-era-pale-wide: url('{{ images['bad-era-pale-wide.webp'] | image_url: width: 2400 }}');
     {%- endif %}
+    {%- comment -%}
+      The hero logo's flicker. The approved lockup, cut in two by one rectangle:
+      ERA is everything right of 660px and below 186px of the 863x270 file, and
+      no part of BAD is (measured on the master). Set only while the lockup is
+      in Files, so without it nothing is cut and the full logo shows.
+    {%- endcomment -%}
+    {%- if images['bad-era-primary-white.png'] %}
+      --bad-era-lockup: url('{{ images['bad-era-primary-white.png'] | image_url: width: 1800 }}');
+      --bad-era-lockup-bad: polygon(0 0, 100% 0, 100% 68.889%, 76.477% 68.889%, 76.477% 100%, 0 100%);
+      --bad-era-lockup-era: polygon(76.477% 68.889%, 100% 68.889%, 100% 100%, 76.477% 100%);
+    {%- endif %}
   }
 </style>
 {{ 'bad-era.css' | asset_url | stylesheet_tag }}
