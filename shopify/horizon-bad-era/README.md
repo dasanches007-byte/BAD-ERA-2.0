@@ -36,13 +36,13 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 | File | Change |
 |---|---|
-| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the footer's cement and the stitched seam on the hero, statement slab and footer, found by section id (`[id$='__hero_bad_era']`…); the floating, tilting, flickering logo on the home hero |
+| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the footer's cement and the stitched seam on the hero, statement slab and footer, found by section id (`[id$='__hero_bad_era']`…); the flickering logo and the ENTER arrow link on the home hero |
 | `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet |
 | `layout/theme.liquid` | Two lines: renders `bad-era-styles` last in `<head>`, so its overrides win |
 | `config/settings_data.json` | Palette near-black / bone / steel / hairline; BAD logo (white, black inverse); favicon; uppercase headings; pill buttons, variants and badges; square cards and inputs. The `Horizon` preset is kept untouched |
 | `sections/header-group.json` | Announcement "Limited drops. Quality over quantity."; uppercase menu; no country/language pickers; header transparent over the home hero |
 | `sections/footer-group.json` | Footer (cement and seam come from `bad-era.css`) with the site's newsletter wording and the full BAD ERA lockup across the width; social links EMPTY (the owner's to give), no "Powered by Shopify" |
-| `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, floating and tilting, "enter", stitched seam) → the owner's 3-pack slab with one button to that product → Featured drops, three across on a computer and one per row on a phone |
+| `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, flickering, "ENTER →" as a link, stitched seam) → the owner's 3-pack slab with one button to that product → Featured drops, three across on a computer and one per row on a phone |
 
 The wording is the site's approved wording. "Fast & reliable shipping" was
 left out on purpose: made-to-order pieces take days to produce, so it would be
@@ -90,6 +90,9 @@ still. Heading word spaces were widened the same day
 "STEPIN YOURERA.". Saved to Horizon as a version awaiting the owner's
 publish. The hero's photograph is the owner's own choice, made in the theme
 editor; `tools/build_index.py` now writes it, so a rebuild keeps it.
+**Taken out 2 Dec 2026 at the owner's request** ("take out the sway"): the
+logo now stands still apart from the flicker, and the float keyframes are
+gone from `bad-era.css`.
 
 **Entry page and products page, 2 Dec 2026 (owner's design).** The home page
 is the entry screen alone: the hero with its photo (video on a phone), the
@@ -128,13 +131,12 @@ template whole (`sed '1,/\*\//d' | jq`) before saving.
 
 **Flickering logo, 2 Dec 2026 (owner's choice: "Light up", looping).** The
 hero's BAD ERA lockup flickers like a neon sign: BAD holds, ERA flickers on
-beside it, holds, flickers off, every five seconds, on top of the float and
-tilt. It is the approved lockup itself, cut in two by one rectangle: ERA is
+beside it, holds, flickers off, every five seconds (it was built on top of
+the float and tilt, since taken out). It is the approved lockup itself, cut in two by one rectangle: ERA is
 everything right of 660px and below 186px of the 863x270 master, and no BAD
 pixel is there (measured). The hero's image is clipped to BAD and the same
 file, clipped to ERA, is laid over it (`snippets/bad-era-styles.liquid` sets
-the file and the two shapes; `assets/bad-era.css` animates them). The float
-and tilt moved from the image to its box so both parts tilt as one. With ERA
+the file and the two shapes; `assets/bad-era.css` animates them). With ERA
 on, the render matches the still lockup except for edge smoothing (157 pixels
 at a 50% tolerance, all on edges). At most two darkenings in any second.
 Reduced motion: the full lockup, still and flat. Safe by construction: the
@@ -143,6 +145,24 @@ lockup is in Files; otherwise the full logo shows. A first version used a
 mask image instead; in a test the mask failed to load and the whole logo
 vanished, so masks are not used. Saved to Horizon as a version awaiting the
 owner's publish.
+
+**ENTER, 2 Dec 2026 (owner's choice: "Arrow", from four designs).** Shown on
+the live entry page beside the solid pill it replaced: a thin outline pill,
+"ENTER →", a wide bar in thumb reach on a phone, and a frosted pill. The
+owner chose "ENTER →": the word in small tracked capitals, an arrow after it
+and one fine line under both, no pill. The hero button is set to Horizon's
+Link style (`button-unstyled`, in `tools/build_index.py`) and `bad-era.css`
+draws the rest, so the theme editor names the style truthfully, its Link
+colour setting still applies, and choosing Primary there brings the pill
+back. The tap area stays 44px tall; the arrow steps forward 0.25em on hover
+and keyboard focus (not under reduced motion); it is generated content with
+empty alt text (`content: '\2192' / ''`), so screen readers hear "enter",
+and a browser that cannot read that syntax keeps the first, plain
+`content`. On the store only the one `style_class` line of the owner's
+`templates/index.json` was changed. The previews were made by adding the four
+designs to the working copy behind a `?btn=` switch, screenshotting, and
+removing them again (the copy matched the live checksums before anything
+was saved).
 
 **The working copy can be older than the live theme (found 1 Dec 2026).**
 `theme_bash` edits a copy of the theme that is NOT refreshed when the owner
@@ -159,7 +179,7 @@ commit and overwrite their file on publish.
 
 The owner's home page as of 1 Dec 2026 (carried into `tools/build_index.py`):
 the hero is their black-and-white photograph (`IMG_9779.jpg`) on a computer and
-their blurred night-street video on a phone, with the button "enter"; the statement slab has no heading, their 3-pack photograph
+their blurred night-street video on a phone, with the button "enter" (drawn as "ENTER →" since 2 Dec); the statement slab has no heading, their 3-pack photograph
 (`BAD_Three_Pack_Transparent.webp`) under a grey gradient, and one button,
 "3 pack perfect Tee", to that product.
 

@@ -27,8 +27,9 @@ hero = {
      "width": "custom", "custom_width": 62, "width_mobile": "custom", "custom_width_mobile": 86, "height": "fit",
      "border": "none", "border_width": 1, "border_opacity": 100, "border_radius": 0,
      "padding-block-start": 0, "padding-block-end": 0, "padding-inline-start": 0, "padding-inline-end": 0}, "blocks": {}},
-  # The owner's word (theme editor, 1 Dec 2026).
-  "button_shop": button("enter", "shopify://collections/shop-all", "button"),
+  # The owner's word (theme editor, 1 Dec 2026). Link style: the owner chose
+  # "ENTER ->" with a fine line, no pill (2 Dec 2026); bad-era.css draws it.
+  "button_shop": button("enter", "shopify://collections/shop-all", "button-unstyled"),
  },
  "block_order": ["image_lockup", "button_shop"],
  "settings": {

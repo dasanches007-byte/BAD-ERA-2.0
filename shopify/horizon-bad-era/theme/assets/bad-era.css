@@ -140,45 +140,27 @@ button.shopify-payment-button__button--unbranded {
   }
 }
 
-/* --- The floating, flickering logo ----------------------------------------
-   The owner's requests (1-2 Dec 2026). The BAD ERA lockup on the home hero
-   floats and turns gently in space ("Tilt in space"), and flickers like a
-   neon sign ("Light up"): BAD holds, ERA flickers on beside it, holds,
-   flickers off, and it loops every five seconds.
+/* --- The flickering logo --------------------------------------------------
+   The owner's request (2 Dec 2026, "Light up"). The BAD ERA lockup on the
+   home hero flickers like a neon sign: BAD holds, ERA flickers on beside it,
+   holds, flickers off, and it loops every five seconds. Otherwise the logo
+   stands still: the float and tilt it had from 1 Dec ("Tilt in space") was
+   taken out at the owner's request on 2 Dec 2026.
 
-   Both are the owner's own exceptions to the logo rules, for this hero only.
-   The artwork is never changed: no depth, shadow, glow or scale. The flicker
-   is the approved lockup itself, cut in two by one rectangle (see
+   The flicker is the owner's own exception to the logo rules, for this hero
+   only. The artwork is never changed: no depth, shadow, glow or scale. It is
+   the approved lockup itself, cut in two by one rectangle (see
    snippets/bad-era-styles.liquid): the hero's image is clipped to BAD, and
    the same file, clipped to ERA, is laid over it in its own place. No mask
    image: a mask that fails to load hides the whole element, which a test
    showed. At most two darkenings in any second, under the three-flash
    safety limit. Anyone who asks for reduced motion sees the full lockup,
-   still and flat.
+   still.
 
    The flicker only applies while the hero's image is the lockup
    (bad-era-primary-white), so another image there is never cut. Without the
    lockup in Files the variables are unset: nothing is cut, the full logo
    shows. */
-@keyframes bad-era-float-tilt {
-  0%,
-  100% {
-    transform: perspective(1400px) translate3d(0, 0, 0) rotateX(0deg) rotateY(-12deg);
-  }
-
-  25% {
-    transform: perspective(1400px) translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(5deg) rotateY(0deg);
-  }
-
-  50% {
-    transform: perspective(1400px) translate3d(0, var(--bad-era-float-rise), 0) rotateX(0deg) rotateY(12deg);
-  }
-
-  75% {
-    transform: perspective(1400px) translate3d(0, calc(var(--bad-era-float-rise) / 2), 0) rotateX(-5deg) rotateY(0deg);
-  }
-}
-
 @keyframes bad-era-flicker-bad {
   0% { opacity: 1; }
   32% { opacity: 0.7; }
@@ -198,13 +180,6 @@ button.shopify-payment-button__button--unbranded {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [id$='__hero_bad_era'] .image-block {
-    --bad-era-float-rise: -8px;
-    transform-origin: 50% 50%;
-    animation: bad-era-float-tilt 8s ease-in-out infinite;
-    will-change: transform;
-  }
-
   [id$='__hero_bad_era'] .image-block:has(> img[src*='bad-era-primary-white']) {
     position: relative;
   }
@@ -227,9 +202,53 @@ button.shopify-payment-button__button--unbranded {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 750px) {
-  [id$='__hero_bad_era'] .image-block {
-    --bad-era-float-rise: -14px;
+/* --- The entry page's ENTER ----------------------------------------------
+   The owner's choice (2 Dec 2026, "Arrow"): no pill. The word in small
+   tracked capitals, an arrow after it, and one fine line under both. It is
+   the hero button's Link style, so the theme editor names it truthfully, its
+   Link colour setting still applies, and choosing Primary or Secondary there
+   brings a pill back. The arrow is decoration: screen readers hear "enter",
+   and browsers that cannot hide it from them keep the first `content`. On
+   hover and keyboard focus the arrow steps forward. */
+[id$='__hero_bad_era'] .button-unstyled {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625em;
+  min-height: 2.75rem;
+  padding-inline: 0.125rem;
+  overflow: visible;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.95em) / 100% 1px no-repeat;
+  font-family: var(--font-body--family);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+[id$='__hero_bad_era'] .button-unstyled::after {
+  content: '\2192';
+  content: '\2192' / '';
+  font-size: 1.2em;
+  font-weight: 500;
+  letter-spacing: 0;
+  transform: translateY(-0.07em);
+  transition: transform 0.25s ease;
+}
+
+[id$='__hero_bad_era'] .button-unstyled:is(:hover, :focus-visible)::after {
+  transform: translate(0.25em, -0.07em);
+}
+
+[id$='__hero_bad_era'] .button-unstyled:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 0.5rem;
+}
+
+@media screen and (min-width: 750px) {
+  [id$='__hero_bad_era'] .button-unstyled {
+    font-size: 0.9375rem;
   }
 }
 
@@ -252,7 +271,8 @@ button.shopify-payment-button__button--unbranded {
 
 /* --- Motion --------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  :is(.button, .button-secondary, .button-custom) {
+  :is(.button, .button-secondary, .button-custom),
+  [id$='__hero_bad_era'] .button-unstyled::after {
     transition: none;
   }
 }

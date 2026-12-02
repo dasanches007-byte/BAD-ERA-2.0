@@ -998,12 +998,14 @@ replaces them.
 - **Same rules as the site:** the logos are the uploaded images, never
   typeset; no colour in the design; social links empty until the owner gives
   them; no shipping promise the made-to-order lead time cannot keep.
-- **The home hero's logo floats and tilts in space** (owner's choice, 1 Dec
-  2026, from 3D previews: "Tilt in space"). Turning it up to 12° is the
-  owner's own exception to "never slant", for this motion on the Shopify hero
-  only. The artwork stays untouched (no depth, shadow, glow or scale) and
-  reduced motion keeps it still and flat. Do not add depth or effects, or
-  carry the tilt elsewhere, without the owner asking.
+- **The home hero's logo stands still** apart from the flicker below. Its
+  float and tilt ("Tilt in space", 1 Dec 2026) was taken out at the owner's
+  request on 2 Dec 2026, so "never slant" holds there again. Do not bring
+  back a sway, depth or effects without the owner asking.
+- **ENTER is a link with an arrow** (owner's choice, 2 Dec 2026, from four
+  designs): "ENTER →" in small tracked capitals with one fine line under it,
+  no pill. It is the hero button's Link style, drawn in `bad-era.css`; the
+  arrow is hidden from screen readers.
 - **The home hero's logo flickers** (owner's choice, 2 Dec 2026, "Light up",
   looping): BAD holds, ERA flickers on beside it and off again, every five
   seconds. Showing ERA on and off is the owner's own exception, for this hero
