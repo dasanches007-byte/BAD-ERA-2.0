@@ -109,6 +109,24 @@ Background image). Home still leads to the entry page. Horizon takes the whole h
 menu row is see-through over it, so on the entry page only the announcement
 bar is taken off; otherwise a strip showed under the hero.
 
+**The 3-pack band, 2 Dec 2026 (owner's request: "this moving bag").**
+Between the products page's photograph and its title, a cement band
+(`three_pack_bad_era`, in `tools/build_collection.py`) holds the owner's
+3-pack picture, `BAD_Three_Pack_Transparent.webp`, and "Shop the 3-pack →"
+under it; the bag and the words both open the product. The picture already
+moves: it is an animated image of the bag turning all the way round (240
+frames, 7.2 seconds; the original upload is a 19.7 MB GIF, and Shopify's CDN
+serves it to browsers as a 3.4-3.7 MB animated WebP, animation intact, at
+every width tested). So `bad-era.css` only floats it gently up and down (no
+rock: the file already turns), with a soft shade on the cement that narrows
+as it rises, and drops it into place the first time the band comes into
+view, once, after the picture has loaded. The loader (collection template,
+never in the theme editor) sets `data-bad-era-bag`; without script or with
+reduced motion the bag is simply there. Everything is a setting: the
+picture, the words, both links and the cement (the band's Background
+image). The previews were recorded from a copy of the band built from the
+real stylesheet, script and files, since the store is behind its password.
+
 **The products page photo, 2 Dec 2026 (owner's request).** Centred, the
 tall photograph showed only the chin across the wide slab on a computer. The
 face sits about a third of the way down, so `bad-era.css` moves this photo's

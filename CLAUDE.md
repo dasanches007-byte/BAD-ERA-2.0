@@ -1009,6 +1009,12 @@ replaces them.
   designs): "ENTER →" in small tracked capitals with one fine line under it,
   no pill. It is the hero button's Link style, drawn in `bad-era.css`; the
   arrow is hidden from screen readers.
+- **The 3-pack band** (owner's request, 2 Dec 2026): on the products page,
+  between the photo and the title, the owner's animated 3-pack picture (it
+  turns round by itself; served as a ~3.5 MB animated WebP) floats on cement
+  above "Shop the 3-pack →", and drops into place once when first in view.
+  The turning is the file's own; the theme adds only the float, the drop and
+  a soft shade, none of it under reduced motion or in the theme editor.
 - **The home hero's logo flickers** (owner's choice, 2 Dec 2026, "Light up",
   looping): BAD holds, ERA flickers on beside it and off again, every five
   seconds. Showing ERA on and off is the owner's own exception, for this hero

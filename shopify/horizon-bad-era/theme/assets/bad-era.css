@@ -122,6 +122,7 @@ button.shopify-payment-button__button--unbranded {
 [id$='__footer_m9NzUG'] .section-background::after,
 [id$='__hero_bad_era'] .hero__container::after,
 [id$='__hero_collection_bad_era'] .hero__container::after,
+[id$='__three_pack_bad_era'] .section::after,
 [id$='__statement_bad_era'] .section::after {
   content: '';
   position: absolute;
@@ -134,6 +135,7 @@ button.shopify-payment-button__button--unbranded {
 @media screen and (min-width: 990px) {
   [id$='__hero_bad_era'] .hero__container::after,
   [id$='__hero_collection_bad_era'] .hero__container::after,
+  [id$='__three_pack_bad_era'] .section::after,
   [id$='__statement_bad_era'] .section::after,
   [id$='__footer_m9NzUG'] .section-background::after {
     inset: 22px;
@@ -209,8 +211,9 @@ button.shopify-payment-button__button--unbranded {
    Link colour setting still applies, and choosing Primary or Secondary there
    brings a pill back. The arrow is decoration: screen readers hear "enter",
    and browsers that cannot hide it from them keep the first `content`. On
-   hover and keyboard focus the arrow steps forward. */
-[id$='__hero_bad_era'] .button-unstyled {
+   hover and keyboard focus the arrow steps forward. "Shop the 3-pack" on the
+   products page is drawn the same way. */
+:is([id$='__hero_bad_era'], [id$='__three_pack_bad_era']) .button-unstyled {
   display: inline-flex;
   align-items: center;
   gap: 0.625em;
@@ -227,7 +230,7 @@ button.shopify-payment-button__button--unbranded {
   text-decoration: none;
 }
 
-[id$='__hero_bad_era'] .button-unstyled::after {
+:is([id$='__hero_bad_era'], [id$='__three_pack_bad_era']) .button-unstyled::after {
   content: '\2192';
   content: '\2192' / '';
   font-size: 1.2em;
@@ -237,18 +240,131 @@ button.shopify-payment-button__button--unbranded {
   transition: transform 0.25s ease;
 }
 
-[id$='__hero_bad_era'] .button-unstyled:is(:hover, :focus-visible)::after {
+:is([id$='__hero_bad_era'], [id$='__three_pack_bad_era']) .button-unstyled:is(:hover, :focus-visible)::after {
   transform: translate(0.25em, -0.07em);
 }
 
-[id$='__hero_bad_era'] .button-unstyled:focus-visible {
+:is([id$='__hero_bad_era'], [id$='__three_pack_bad_era']) .button-unstyled:focus-visible {
   outline: 1.5px solid currentColor;
   outline-offset: 0.5rem;
 }
 
 @media screen and (min-width: 750px) {
-  [id$='__hero_bad_era'] .button-unstyled {
+  :is([id$='__hero_bad_era'], [id$='__three_pack_bad_era']) .button-unstyled {
     font-size: 0.9375rem;
+  }
+}
+
+/* --- The 3-pack bag on the products page ----------------------------------
+   The owner's request (2 Dec 2026): between the photograph and the grid, on
+   cement, the owner's picture of the 3-pack, which turns all the way round
+   by itself (an animated WebP; the motion is in the file, never redrawn).
+   The bag floats gently up and down over it, with a soft shade on the
+   cement below that narrows as it rises. The first time the band comes into
+   view the bag drops into place, once, and only after the picture has
+   loaded (the loader sets data-bad-era-bag; see snippets/bad-era-styles
+   .liquid). Without script, in the theme editor, or with reduced motion,
+   the bag is simply there, and nothing floats. No overshoot: never bouncy. */
+@keyframes bad-era-bag-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(var(--bad-era-bag-rise));
+  }
+}
+
+@keyframes bad-era-bag-shade {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scaleX(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scaleX(0.82);
+  }
+}
+
+@keyframes bad-era-bag-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-72px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bad-era-bag-shade-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.5);
+  }
+
+  to {
+    opacity: 0.5;
+    transform: scaleX(1);
+  }
+}
+
+[id$='__three_pack_bad_era'] .image-block {
+  --bad-era-bag-rise: -10px;
+  position: relative;
+  isolation: isolate;
+}
+
+/* The shade sits just under the bag's base (the bag ends about 8% above the
+   bottom of its square picture) and never takes a click. */
+[id$='__three_pack_bad_era'] .image-block::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 24%;
+  right: 24%;
+  bottom: 3%;
+  height: 7%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0));
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [id$='__three_pack_bad_era'] .image-block__image {
+    animation: bad-era-bag-float 6s ease-in-out infinite;
+  }
+
+  [id$='__three_pack_bad_era'] .image-block::after {
+    animation: bad-era-bag-shade 6s ease-in-out infinite;
+  }
+
+  [id$='__three_pack_bad_era'] .image-block[data-bad-era-bag='waiting'] .image-block__image,
+  [id$='__three_pack_bad_era'] .image-block[data-bad-era-bag='waiting']::after {
+    opacity: 0;
+    animation: none;
+  }
+
+  [id$='__three_pack_bad_era'] .image-block[data-bad-era-bag='dropping'] .image-block__image {
+    animation:
+      bad-era-bag-drop 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both,
+      bad-era-bag-float 6s ease-in-out 0.9s infinite;
+  }
+
+  [id$='__three_pack_bad_era'] .image-block[data-bad-era-bag='dropping']::after {
+    animation:
+      bad-era-bag-shade-in 0.9s ease-out both,
+      bad-era-bag-shade 6s ease-in-out 0.9s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 750px) {
+  [id$='__three_pack_bad_era'] .image-block {
+    --bad-era-bag-rise: -14px;
   }
 }
 
@@ -272,7 +388,7 @@ button.shopify-payment-button__button--unbranded {
 /* --- Motion --------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   :is(.button, .button-secondary, .button-custom),
-  [id$='__hero_bad_era'] .button-unstyled::after {
+  :is([id$='__hero_bad_era'], [id$='__three_pack_bad_era']) .button-unstyled::after {
     transition: none;
   }
 }

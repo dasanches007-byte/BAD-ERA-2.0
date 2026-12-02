@@ -63,3 +63,40 @@
     }
   </style>
 {%- endif -%}
+{%- if template.name == 'collection' -%}
+  {%- unless request.design_mode -%}
+    {%- comment -%}
+      The 3-pack bag drops into place the first time its band comes into view,
+      once its picture has loaded (bad-era.css draws the drop). Nothing waits
+      without IntersectionObserver, under reduced motion, or in the theme
+      editor, so the bag is never left hidden; a picture that fails to load
+      is shown as it is.
+    {%- endcomment -%}
+    <script>
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.addEventListener('DOMContentLoaded', function () {
+          var bag = document.querySelector('[id$="__three_pack_bad_era"] .image-block');
+          var img = bag && bag.querySelector('img');
+          if (!img) return;
+          var seen = false;
+          var drop = function () {
+            if (seen && img.complete && img.naturalWidth) bag.setAttribute('data-bad-era-bag', 'dropping');
+          };
+          bag.setAttribute('data-bad-era-bag', 'waiting');
+          img.addEventListener('load', drop);
+          img.addEventListener('error', function () {
+            bag.removeAttribute('data-bad-era-bag');
+          });
+          new IntersectionObserver(function (entries, observer) {
+            if (!entries[0].isIntersecting) return;
+            seen = true;
+            observer.disconnect();
+            drop();
+          }, { threshold: 0.3 }).observe(bag);
+        });
+      })();
+    </script>
+  {%- endunless -%}
+{%- endif -%}
