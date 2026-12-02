@@ -103,8 +103,9 @@ them back on in the editor. ENTER (Shop all) and the menu's Catalog (all
 products) open the collection template: the owner's black-and-white
 photograph across the top (an image picker, `hero_collection_bad_era`, with
 the stitched seam), then the collection title in the poster voice, filters
-and the grid (`tools/build_collection.py`). Home still leads to the entry
-page. Horizon takes the whole header group off a full-screen hero, but the
+and the grid (`tools/build_collection.py`). Behind the title is a picture
+the owner chose in the editor (Files: `F8B7E975-….png`, the title section's
+Background image). Home still leads to the entry page. Horizon takes the whole header group off a full-screen hero, but the
 menu row is see-through over it, so on the entry page only the announcement
 bar is taken off; otherwise a strip showed under the hero.
 
@@ -162,7 +163,8 @@ and a browser that cannot read that syntax keeps the first, plain
 `templates/index.json` was changed. The previews were made by adding the four
 designs to the working copy behind a `?btn=` switch, screenshotting, and
 removing them again (the copy matched the live checksums before anything
-was saved).
+was saved). Published with the still logo on 2 Dec 2026 at the owner's word;
+the live `bad-era.css` matches the repo byte for byte (`9fdf1bb4…`).
 
 **The working copy can be older than the live theme (found 1 Dec 2026).**
 `theme_bash` edits a copy of the theme that is NOT refreshed when the owner
@@ -176,6 +178,18 @@ theme's files with GraphQL (`theme.files`, `updatedAt` and `checksumMd5`),
 compare with the copy, and preview from the live content. Never copy an
 owner's file into the copy by hand to "sync" it: a near-copy would join the
 commit and overwrite their file on publish.
+
+**When publishing is refused (found 2 Dec 2026).** Publishing ENTER and the
+still logo was refused (`changed_on_shopify`, `templates/collection.json`):
+the owner had put a picture behind the collection title in the editor after
+the copy was made. The live file's content was read with GraphQL, written
+into the working copy whole (a quoted heredoc), and checked: its md5 matched
+the live content's (`6b15f92d…`, 9,568 bytes). Then commit and publish went
+through, and the live file kept its own checksum and timestamp, untouched.
+That is the one safe way to bring a single owner file into the copy: exact,
+and proven exact. `tools/build_collection.py` now writes the owner's picture
+too; the repo copy differs from the live file only by settings Horizon
+leaves at their defaults.
 
 The owner's home page as of 1 Dec 2026 (carried into `tools/build_index.py`):
 the hero is their black-and-white photograph (`IMG_9779.jpg`) on a computer and

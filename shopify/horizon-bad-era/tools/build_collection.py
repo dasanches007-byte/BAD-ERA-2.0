@@ -25,6 +25,12 @@ photo = {
 d["sections"]["section"]["blocks"]["text_tqQTNE"]["settings"].update(
     {"font": "var(--font-heading--family)", "case": "uppercase"})
 
+# The owner's choice in the theme editor (2 Dec 2026): a picture behind the
+# collection title, from Files. An image picker, so it is swapped there.
+d["sections"]["section"]["settings"].update(
+    {"background_media": "image",
+     "background_image": "shopify://shop_images/F8B7E975-1D01-4B8E-8FF5-60B98E24FB33.png"})
+
 sections = {"hero_collection_bad_era": photo}
 sections.update(d["sections"])
 out = {"sections": sections, "order": ["hero_collection_bad_era"] + d["order"]}

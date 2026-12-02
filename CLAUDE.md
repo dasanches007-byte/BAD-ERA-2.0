@@ -982,10 +982,8 @@ replaces them.
   2 Dec 2026 at the owner's word): a copy of `Horizon` holding the entry page
   (the hero alone: photo or phone video, flickering logo, ENTER; no footer)
   and the products page ENTER and Catalog open (the owner's photo, then the
-  grid). `Horizon` (`190577082451`) is kept, unpublished, as the backup. If a
-  `theme_bash` working copy is older than the live files, work in a fresh
-  copy instead of hand-syncing; and compare JSON files by content, not
-  `checksumMd5`.
+  grid). `Horizon` (`190577082451`) is kept, unpublished, as the backup.
+  Compare JSON files by content, not `checksumMd5`.
 - **Editing the live theme**: edits are saved as a version in the theme's
   history and reach customers only when published, and publishing is the
   owner's decision, asked every time.
@@ -994,7 +992,12 @@ replaces them.
   `theme_bash` working copy is NOT refreshed by the owner's saves, so compare
   it with the live files (GraphQL `theme.files`) before previewing or
   committing, and preview from the live content. A commit sends only the
-  files it changed; never hand-copy an owner's file into the working copy.
+  files it changed. Publishing is refused (`changed_on_shopify`) when the
+  owner saved a file after the copy was made: then copy that one file into
+  the working copy byte for byte from its live content (GraphQL), check the
+  md5 against that content, commit and publish (done 2 Dec 2026 for the
+  products page). Never a retyped or near copy, which would overwrite the
+  owner's file on publish.
 - **Same rules as the site:** the logos are the uploaded images, never
   typeset; no colour in the design; social links empty until the owner gives
   them; no shipping promise the made-to-order lead time cannot keep.
