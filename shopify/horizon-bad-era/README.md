@@ -109,23 +109,21 @@ Background image). Home still leads to the entry page. Horizon takes the whole h
 menu row is see-through over it, so on the entry page only the announcement
 bar is taken off; otherwise a strip showed under the hero.
 
-**The 3-pack band, 2 Dec 2026 (owner's request: "this moving bag").**
-Between the products page's photograph and its title, a cement band
-(`three_pack_bad_era`, in `tools/build_collection.py`) holds the owner's
-3-pack picture, `BAD_Three_Pack_Transparent.webp`, and "Shop the 3-pack →"
-under it; the bag and the words both open the product. The picture already
-moves: it is an animated image of the bag turning all the way round (240
-frames, 7.2 seconds; the original upload is a 19.7 MB GIF, and Shopify's CDN
-serves it to browsers as a 3.4-3.7 MB animated WebP, animation intact, at
-every width tested). So `bad-era.css` only floats it gently up and down (no
-rock: the file already turns), with a soft shade on the cement that narrows
-as it rises, and drops it into place the first time the band comes into
-view, once, after the picture has loaded. The loader (collection template,
-never in the theme editor) sets `data-bad-era-bag`; without script or with
-reduced motion the bag is simply there. Everything is a setting: the
-picture, the words, both links and the cement (the band's Background
-image). The previews were recorded from a copy of the band built from the
-real stylesheet, script and files, since the store is behind its password.
+**The 3-pack's turning picture, 2 Dec 2026.** `BAD_Three_Pack_Transparent.webp`
+in Files is really an animated GIF of the bag turning all the way round (240
+frames, 7.2 seconds, 19.7 MB); Shopify's CDN serves it to browsers as a
+3.4-3.7 MB animated WebP, animation intact at every width tested. A cement
+band for it between the products page photo and the title (float, drop-in,
+shade) was built, previewed and set aside at the owner's word ("looks odd"):
+the 3-pack is the only product, so the bag showed twice, and a floating cut-out
+on an empty slab read as a sticker. It is in git history (`e114a59`) and was
+never published. The owner is choosing between two ways that need no theme
+code, mocked up on the real pages: the turning picture as the 3-pack's main
+photo (the card under SHOP ALL turns, and it leads the product page), or as
+an extra "360°" photo on the product page only. Both are product photos (store
+data: Shopify admin, or the Admin API's `fileUpdate` with `referencesToAdd`
+and `productReorderMedia`), so they reach the store at once, with no theme
+publish.
 
 **The products page photo, 2 Dec 2026 (owner's request).** Centred, the
 tall photograph showed only the chin across the wide slab on a computer. The
