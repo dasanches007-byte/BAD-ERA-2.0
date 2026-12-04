@@ -1010,11 +1010,20 @@ replaces them.
   no pill. It is the hero button's Link style, drawn in `bad-era.css`; the
   arrow is hidden from screen readers.
 - **The 3-pack's turning picture** (`BAD_Three_Pack_Transparent.webp`, an
-  animated GIF served as a ~3.5 MB animated WebP): a floating band for it on
-  the products page was built and dropped at the owner's word (2 Dec 2026,
-  "looks odd"); do not rebuild it unasked. The options being weighed are
+  animated GIF served as an animated WebP of up to ~3.7 MB): a floating band
+  for it on the products page was built and dropped at the owner's word
+  (2 Dec 2026, "looks odd"); do not rebuild it unasked. It turns in the
+  footer (below). For the product itself the options being weighed are
   product photos, not theme code: it as the 3-pack's main photo, or as an
   extra 360° photo on the product page.
+- **The footer is white and ends on the 3-pack** (owner's idea 6, "Last look",
+  4 Dec 2026; saved as a version, published only at the owner's word): no
+  email signup, no cement or seam. One centred group: the 3-pack's card with
+  the turning bag, the product's own name and price, "Shop the 3-pack →" in
+  the ENTER arrow style, then the owner's black lockup. The bag is Custom
+  Liquid with `loading: 'lazy'`: Horizon's image block writes no `loading`,
+  so it would fetch the 3.7 MB file with every page. On the 3-pack's own page
+  the card and link are hidden, so the footer never points at its own page.
 - **The home hero's logo flickers** (owner's choice, 2 Dec 2026, "Light up",
   looping): BAD holds, ERA flickers on beside it and off again, every five
   seconds. Showing ERA on and off is the owner's own exception, for this hero

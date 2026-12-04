@@ -21,11 +21,6 @@
   --bad-era-bone: #f4f1ea;
   --bad-era-ink: #121211;
   --bad-era-seam: rgb(244 241 234 / 0.5);
-  /* Light across the top of a cement slab, shade gathering at the bottom.
-     Laid over the cement texture on the slabs below. */
-  --bad-era-shade:
-    radial-gradient(120% 70% at 14% 0%, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0) 62%),
-    linear-gradient(180deg, rgb(0 0 0 / 0) 52%, rgb(0 0 0 / 0.3));
 }
 
 h1,
@@ -93,12 +88,12 @@ button.shopify-payment-button__button--unbranded {
 }
 
 /* --- Cement slabs and the seam -------------------------------------------
-   The home hero, the products page's photo, the statement slab and the
-   footer, found by their section ids (templates/index.json,
-   templates/collection.json, sections/footer-group.json): a section's id ends
-   in `__<its key>`. Shopify's per-section Custom CSS cannot hold these (it
-   refuses an empty `content`), so they live here. A stitched line is set in
-   from each slab's edge; decoration never takes a click.
+   The home hero, the products page's photo and the statement slab, found by
+   their section ids (templates/index.json, templates/collection.json): a
+   section's id ends in `__<its key>`. Shopify's per-section Custom CSS cannot
+   hold these (it refuses an empty `content`), so they live here. A stitched
+   line is set in from each slab's edge; decoration never takes a click. The
+   footer is white (the owner's choice, 4 Dec 2026): no cement, no seam.
 
    The statement slab's cement is its own Background image setting, so it can
    be changed in the theme editor. Its seam hangs on `.section`, which is what
@@ -106,20 +101,6 @@ button.shopify-payment-button__button--unbranded {
    `.custom-section-background` a positioned box: it is a thin grid row, so
    the image is squeezed into a strip and the slab shows plain colour (it
    did, 13 Nov 2026). */
-[id$='__footer_m9NzUG'] .section-background {
-  background-image: var(--bad-era-shade), var(--bad-era-cement, none);
-  background-size: auto, auto, cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-@media (min-aspect-ratio: 1/1) {
-  [id$='__footer_m9NzUG'] .section-background {
-    background-image: var(--bad-era-shade), var(--bad-era-cement-wide, none);
-  }
-}
-
-[id$='__footer_m9NzUG'] .section-background::after,
 [id$='__hero_bad_era'] .hero__container::after,
 [id$='__hero_collection_bad_era'] .hero__container::after,
 [id$='__statement_bad_era'] .section::after {
@@ -134,8 +115,7 @@ button.shopify-payment-button__button--unbranded {
 @media screen and (min-width: 990px) {
   [id$='__hero_bad_era'] .hero__container::after,
   [id$='__hero_collection_bad_era'] .hero__container::after,
-  [id$='__statement_bad_era'] .section::after,
-  [id$='__footer_m9NzUG'] .section-background::after {
+  [id$='__statement_bad_era'] .section::after {
     inset: 22px;
   }
 }
@@ -202,15 +182,18 @@ button.shopify-payment-button__button--unbranded {
   }
 }
 
-/* --- The entry page's ENTER ----------------------------------------------
-   The owner's choice (2 Dec 2026, "Arrow"): no pill. The word in small
-   tracked capitals, an arrow after it, and one fine line under both. It is
-   the hero button's Link style, so the theme editor names it truthfully, its
-   Link colour setting still applies, and choosing Primary or Secondary there
-   brings a pill back. The arrow is decoration: screen readers hear "enter",
-   and browsers that cannot hide it from them keep the first `content`. On
-   hover and keyboard focus the arrow steps forward. */
-[id$='__hero_bad_era'] .button-unstyled {
+/* --- The arrow link: the entry page's ENTER, the footer's last look ------
+   The owner's choice (2 Dec 2026, "Arrow"): no pill. The words in small
+   tracked capitals, an arrow after them, and one fine line under both. Used
+   by ENTER on the home hero and by "Shop the 3-pack" at the end of every
+   other page (the owner's idea 6, 4 Dec 2026). It is the button's Link
+   style, so the theme editor names it truthfully, its Link colour setting
+   still applies, and choosing Primary or Secondary there brings a pill back.
+   The arrow is decoration: screen readers hear only the words, and browsers
+   that cannot hide it from them keep the first `content`. On hover and
+   keyboard focus the arrow steps forward. The line and arrow take the
+   text's colour: bone on the hero's photo, near-black on the white footer. */
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled {
   display: inline-flex;
   align-items: center;
   gap: 0.625em;
@@ -227,7 +210,7 @@ button.shopify-payment-button__button--unbranded {
   text-decoration: none;
 }
 
-[id$='__hero_bad_era'] .button-unstyled::after {
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled::after {
   content: '\2192';
   content: '\2192' / '';
   font-size: 1.2em;
@@ -237,19 +220,30 @@ button.shopify-payment-button__button--unbranded {
   transition: transform 0.25s ease;
 }
 
-[id$='__hero_bad_era'] .button-unstyled:is(:hover, :focus-visible)::after {
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled:is(:hover, :focus-visible)::after {
   transform: translate(0.25em, -0.07em);
 }
 
-[id$='__hero_bad_era'] .button-unstyled:focus-visible {
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled:focus-visible {
   outline: 1.5px solid currentColor;
   outline-offset: 0.5rem;
 }
 
 @media screen and (min-width: 750px) {
-  [id$='__hero_bad_era'] .button-unstyled {
+  :is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled {
     font-size: 0.9375rem;
   }
+}
+
+/* --- The footer's last look ----------------------------------------------
+   The owner's idea 6 (4 Dec 2026): every page but the entry page ends on the
+   3-pack, on white. The turning bag is an animated file of about 3.7 MB, so
+   the card's Custom Liquid block draws it lazily: it loads as a visitor nears
+   the end of a page, once (the browser keeps it), never with the page. */
+[id$='__footer_m9NzUG'] .bad-era-last-look__image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* --- The products page's photo ------------------------------------------
@@ -272,7 +266,7 @@ button.shopify-payment-button__button--unbranded {
 /* --- Motion --------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   :is(.button, .button-secondary, .button-custom),
-  [id$='__hero_bad_era'] .button-unstyled::after {
+  :is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled::after {
     transition: none;
   }
 }

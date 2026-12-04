@@ -63,3 +63,16 @@
     }
   </style>
 {%- endif -%}
+{%- if template.name == 'product' -%}
+  {%- comment -%}
+    The footer's last look never points at the page it is on: on the product
+    its card shows, the card and its link step aside and the footer ends on
+    the logo.
+  {%- endcomment -%}
+  <style>
+    [id$='__footer_m9NzUG'] product-card[data-product-id='{{ product.id }}'],
+    [id$='__footer_m9NzUG'] product-card[data-product-id='{{ product.id }}'] ~ .button-unstyled {
+      display: none;
+    }
+  </style>
+{%- endif -%}

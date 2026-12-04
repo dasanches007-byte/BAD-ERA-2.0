@@ -36,12 +36,12 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 | File | Change |
 |---|---|
-| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the footer's cement and the stitched seam on the hero, statement slab and footer, found by section id (`[id$='__hero_bad_era']`…); the flickering logo and the ENTER arrow link on the home hero |
-| `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet |
+| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the stitched seam on the hero, the products page photo and the statement slab, found by section id (`[id$='__hero_bad_era']`…); the flickering logo; the arrow link (ENTER on the home hero, "Shop the 3-pack" in the footer); the footer's turning bag |
+| `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet; hides the footer on the entry page, and the footer's 3-pack card and link on the 3-pack's own page |
 | `layout/theme.liquid` | Two lines: renders `bad-era-styles` last in `<head>`, so its overrides win |
 | `config/settings_data.json` | Palette near-black / bone / steel / hairline; BAD logo (white, black inverse); favicon; uppercase headings; pill buttons, variants and badges; square cards and inputs. The `Horizon` preset is kept untouched |
 | `sections/header-group.json` | Announcement "Limited drops. Quality over quantity."; uppercase menu; no country/language pickers; header transparent over the home hero |
-| `sections/footer-group.json` | Footer (cement and seam come from `bad-era.css`) with the site's newsletter wording and the full BAD ERA lockup across the width; social links EMPTY (the owner's to give), no "Powered by Shopify" |
+| `sections/footer-group.json` | White footer (owner's idea 6, 4 Dec 2026) that ends every page but the entry page on the 3-pack: the turning bag, the product's own name and price, "Shop the 3-pack →", then the owner's black BAD ERA lockup; a hairline above the copyright and policies. No email signup. Social links EMPTY (the owner's to give), no "Powered by Shopify" |
 | `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, flickering, "ENTER →" as a link, stitched seam) → the owner's 3-pack slab with one button to that product → Featured drops, three across on a computer and one per row on a phone |
 
 The wording is the site's approved wording. "Fast & reliable shipping" was
@@ -111,13 +111,16 @@ bar is taken off; otherwise a strip showed under the hero.
 
 **The 3-pack's turning picture, 2 Dec 2026.** `BAD_Three_Pack_Transparent.webp`
 in Files is really an animated GIF of the bag turning all the way round (240
-frames, 7.2 seconds, 19.7 MB); Shopify's CDN serves it to browsers as a
-3.4-3.7 MB animated WebP, animation intact at every width tested. A cement
+frames, 7.2 seconds, 19.7 MB); Shopify's CDN serves it to browsers as an
+animated WebP, animation intact: about 1.1 MB at 240 px wide, 1.7 MB at 352
+and 3.7 MB at its full 720 (measured 4 Dec). A client that does not accept
+WebP gets the GIF, 3.5 to 19.8 MB. A cement
 band for it between the products page photo and the title (float, drop-in,
 shade) was built, previewed and set aside at the owner's word ("looks odd"):
 the 3-pack is the only product, so the bag showed twice, and a floating cut-out
 on an empty slab read as a sticker. It is in git history (`e114a59`) and was
-never published. The owner is choosing between two ways that need no theme
+never published. Since 4 Dec it turns in the footer (below). For the
+product itself, the owner is choosing between two ways that need no theme
 code, mocked up on the real pages: the turning picture as the 3-pack's main
 photo (the card under SHOP ALL turns, and it leads the product page), or as
 an extra "360°" photo on the product page only. Both are product photos (store
@@ -132,6 +135,28 @@ crop up (`object-position: 50% 28%`), matched by its file name so another
 photo there stays centred. Shopify's Admin API cannot set a photo's focus
 point (no field for it), so this is code; a focus point the owner sets in
 Shopify admin (Files) is written inline by the image tag and takes over.
+
+**The footer, 4 Dec 2026 (owner's idea 6: "Last look at the 3-pack").** The
+owner asked for a white footer without the email list, and chose, from six
+ideas for the end of the scroll, to end every page on the 3-pack. The footer
+is one centred group, "Last look": a product card (the 3-pack) holding the
+turning bag, the product's own title and price, then "Shop the 3-pack →" in
+the ENTER arrow style, then the owner's black lockup at 40% of the width on a
+computer (the file is 863 px wide; at full width it was upscaled and soft).
+The bag is drawn by the card's Custom Liquid block with `loading: 'lazy'`:
+Horizon's image block writes no `loading` attribute, so its `sizes="auto"`
+falls back to `100vw` and the 3.7 MB animated file would load in full with
+every page. Lazily, it loads once, as a visitor nears the end of a page. On
+the 3-pack's own page the card and its link step aside (the loader hides the
+footer card whose product is the page's), so the footer never points at the
+page it is on. The cement and seam came off the footer. The owner's own
+editor saves the same day (a video behind the products page title, the
+product grid on white, a first try at the white footer) were copied into the
+working copy byte for byte before any of this and are in the build scripts.
+`theme_screenshot` never scrolls, so a lazy image stays blank in its
+full-page captures; to look at one, switch it to `'eager'` in the working
+copy, capture, and switch it back (checked by MD5). Saved as a version
+awaiting the owner's publish.
 
 **Why a copy, and what was found on the way.** Publishing Horizon was refused
 by Shopify (`changed_on_shopify`): the `theme_bash` working copy of Horizon

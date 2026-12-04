@@ -116,14 +116,27 @@ header = {
 pathlib.Path("sections/header-group.json").write_text(HEADER + json.dumps(header, indent=2) + "\n")
 
 # ---------------------------------------------------------------- footer
-def text_block(html, preset, **kw):
-    s = {"text": html, "width": "100%", "max_width": "normal", "alignment": kw.get("alignment", "left"),
-         "type_preset": preset, "font": "var(--font-body--family)", "font_size": "1rem", "line_height": "normal",
-         "letter_spacing": "normal", "case": "none", "wrap": "pretty", "background": False,
-         "background_color": "#00000026", "corner_radius": 0, "padding-block-start": 0, "padding-block-end": 0,
-         "padding-inline-start": 0, "padding-inline-end": 0}
-    s.update({k: v for k, v in kw.items() if k != "alignment"})
-    return {"type": "text", "settings": s, "blocks": {}}
+# The owner's idea 6 (4 Dec 2026): a white footer that ends every page but the
+# entry page on the 3-pack: the turning bag, its name and price from the
+# product itself, "Shop the 3-pack" (the arrow link, bad-era.css), then the
+# owner's black BAD ERA lockup. The email signup is gone at the owner's word.
+# The turning bag is an animated file of about 3.7 MB, so the card draws it
+# with Custom Liquid that loads it lazily; Horizon's image block cannot. On the
+# 3-pack's own page the card and link step aside (snippets/bad-era-styles.liquid).
+NONE_BORDER = {"border": "none", "border_width": 1, "border_opacity": 100, "border_color": "", "border_radius": 0}
+NO_PADDING = {"padding-block-start": 0, "padding-block-end": 0, "padding-inline-start": 0, "padding-inline-end": 0}
+LAST_LOOK_PRODUCT = "3-pack-perfect-tee-s"
+TURNING_BAG = """{%- assign turning_bag = images['BAD_Three_Pack_Transparent.webp'] -%}
+{%- if turning_bag -%}
+  {{ turning_bag | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720', sizes: 'auto, (min-width: 750px) 22vw, 72vw', alt: '', class: 'bad-era-last-look__image' }}
+{%- endif -%}"""
+title_settings = {"width": "100%", "max_width": "normal", "alignment": "center", "type_preset": "h6",
+                  "font": "var(--font-body--family)", "font_size": "1rem", "line_height": "normal",
+                  "letter_spacing": "normal", "case": "none", "wrap": "balance", "text_color": "", "background": False,
+                  "background_color": "#00000026", "corner_radius": 0, **NO_PADDING}
+price_settings = {"show_sale_price_first": True, "show_installments": False, "show_tax_info": False, "type_preset": "h6",
+                  "width": "100%", "alignment": "center", "font": "var(--font-body--family)", "font_size": "1rem",
+                  "line_height": "normal", "letter_spacing": "normal", "case": "none", "text_color": "", **NO_PADDING}
 
 footer = {
  "type": "footer", "name": "t:names.footer",
@@ -131,49 +144,51 @@ footer = {
   "footer_m9NzUG": {
    "type": "footer",
    "blocks": {
-    "group_H6VpwJ": {"type": "group", "settings": {
-       "content_direction": "column", "vertical_on_mobile": True, "horizontal_alignment": "flex-start",
-       "vertical_alignment": "center", "align_baseline": False, "horizontal_alignment_flex_direction_column": "flex-start",
-       "vertical_alignment_flex_direction_column": "center", "gap": 10, "width": "fill", "custom_width": 100,
+    "group_last_look": {"type": "group", "name": "Last look", "settings": {
+       "content_direction": "column", "vertical_on_mobile": True, "horizontal_alignment": "center",
+       "vertical_alignment": "center", "align_baseline": False, "horizontal_alignment_flex_direction_column": "center",
+       "vertical_alignment_flex_direction_column": "center", "gap": 20, "width": "fill", "custom_width": 100,
        "width_mobile": "fill", "custom_width_mobile": 100, "height": "fit", "custom_height": 100,
-       "background_media": "none", "video_position": "cover", "background_image_position": "cover",
-       "border": "none", "border_width": 1, "border_opacity": 100, "border_radius": 0, "toggle_overlay": False,
-       "overlay_color": "#00000026", "overlay_style": "solid", "gradient_direction": "to top",
-       "open_in_new_tab": False, "padding-block-start": 0, "padding-block-end": 0,
-       "padding-inline-start": 0, "padding-inline-end": 0},
+       "background_media": "none", "background_color": "", "video_position": "cover", "background_image_position": "cover",
+       "toggle_overlay": False, "overlay_color": "#00000026", "overlay_style": "solid", "gradient_direction": "to top",
+       **NONE_BORDER, "link": "", "open_in_new_tab": False, "placeholder": "", **NO_PADDING},
      "blocks": {
-      "text_LWt8Pz": text_block("<h2>Newsletter</h2>", "h6"),
-      "text_f9CFLH": text_block("<p>Be the first to know about drops, new releases, and exclusive access.</p>", "rte"),
-     },
-     "block_order": ["text_LWt8Pz", "text_f9CFLH"]},
-    "email_signup_crihX7": {"type": "email-signup", "settings": {
-       "width": "fill", "custom_width": 100, "heading_preset": "h3", "border_style": "all", "input_style": "custom",
-       "border_width": 1, "border_radius": 100, "input_background_color": "rgba(0,0,0,0)",
-       "input_text_color": P % "foreground", "input_border_color": P % "foreground",
-       "input_type_preset": "paragraph", "style_class": "button-unstyled", "display_type": "arrow",
-       "label": "Sign up", "integrated_button": True, "button_type_preset": "paragraph",
-       "padding-block-start": 0, "padding-block-end": 0, "padding-inline-start": 0, "padding-inline-end": 0},
-     "blocks": {}},
-    "image_signature": {"type": "image", "settings": {
-       "image": "shopify://shop_images/bad-era-primary-white.png", "image_ratio": "adapt",
-       "width": "fill", "custom_width": 100, "width_mobile": "fill", "custom_width_mobile": 100, "height": "fit",
-       "border": "none", "border_width": 1, "border_opacity": 100, "border_radius": 0,
-       "padding-block-start": 24, "padding-block-end": 0, "padding-inline-start": 0, "padding-inline-end": 0},
-     "blocks": {}}},
-   "block_order": ["group_H6VpwJ", "email_signup_crihX7", "image_signature"],
+      "product_card_last_look": {"type": "product-card", "settings": {
+         "product": LAST_LOOK_PRODUCT, "product_card_gap": 6, "width": "custom", "custom_width": 22,
+         "width_mobile": "custom", "custom_width_mobile": 72, "background_color": "", **NONE_BORDER, **NO_PADDING},
+       "blocks": {
+        "liquid_turning_bag": {"type": "custom-liquid", "name": "Turning bag", "settings": {"custom_liquid": TURNING_BAG}, "blocks": {}},
+        "product_title_last_look": {"type": "product-title", "settings": title_settings, "blocks": {}},
+        "price_last_look": {"type": "price", "settings": price_settings, "blocks": {}}},
+       "block_order": ["liquid_turning_bag", "product_title_last_look", "price_last_look"]},
+      "button_shop_last_look": {"type": "button", "settings": {
+         "label": "Shop the 3-pack", "link": f"shopify://products/{LAST_LOOK_PRODUCT}", "open_in_new_tab": False,
+         "style_class": "button-unstyled", "custom_button_background": P % "foreground",
+         "custom_button_text": P % "background", "custom_button_border": P % "background", "link_text_color": "",
+         "width": "fit-content", "custom_width": 100, "width_mobile": "fit-content", "custom_width_mobile": 100},
+       "blocks": {}},
+      "image_signature": {"type": "image", "settings": {
+         "image": "shopify://shop_images/bad-era-primary-black.png", "link": "", "image_ratio": "adapt",
+         "width": "custom", "custom_width": 40, "width_mobile": "fill", "custom_width_mobile": 100, "height": "fit",
+         **NONE_BORDER, **NO_PADDING, "padding-block-start": 56},
+       "blocks": {}}},
+     "block_order": ["product_card_last_look", "button_shop_last_look", "image_signature"]}},
+   "block_order": ["group_last_look"],
    "name": "t:names.footer",
-   "settings": {"section_width": "page-width", "gap": 28, "background_color": "#2d2d2d",
+   "settings": {"section_width": "page-width", "gap": 28, "background_color": "#FFFFFF",
                 "padding-block-start": 72, "padding-block-end": 48}},
   "footer_utilities_jLGE8U": {
    "type": "footer-utilities",
    "blocks": {
-    "footer_copyright_jweRK8": {"type": "footer-copyright", "settings": {"show_powered_by": False, "font_size": "0.75rem", "case": "uppercase"}, "blocks": {}},
-    "footer_policy_list_VCdnpa": {"type": "footer-policy-list", "settings": {"font_size": "0.75rem", "case": "uppercase"}, "blocks": {}},
-    "social_links_Ew63Kq": {"type": "social-links", "settings": {"facebook_url": "", "instagram_url": "", "youtube_url": "", "tiktok_url": "", "twitter_url": ""}, "blocks": {}}},
+    "footer_copyright_jweRK8": {"type": "footer-copyright", "settings": {"show_powered_by": False, "text_color": "", "font_size": "0.75rem", "case": "uppercase"}, "blocks": {}},
+    "footer_policy_list_VCdnpa": {"type": "footer-policy-list", "settings": {"text_color": "", "font_size": "0.75rem", "case": "uppercase"}, "blocks": {}},
+    "social_links_Ew63Kq": {"type": "social-links", "settings": {"icon_color": "", **{f"{n}_url": "" for n in (
+       "facebook", "instagram", "youtube", "tiktok", "twitter", "threads", "linkedin", "bluesky", "snapchat",
+       "pinterest", "tumblr", "vimeo", "custom")}}, "blocks": {}}},
    "block_order": ["footer_copyright_jweRK8", "footer_policy_list_VCdnpa", "social_links_Ew63Kq"],
    "name": "t:names.utilities",
-   "settings": {"section_width": "page-width", "gap": 24, "divider_thickness": 0, "divider_color": P % "color2",
-                "background_color": "#000000", "padding-block-start": 20, "padding-block-end": 40}}},
+   "settings": {"section_width": "page-width", "gap": 24, "background_color": "#FFFFFF", "divider_thickness": 1,
+                "divider_color": "#E2E2E2", "padding-block-start": 20, "padding-block-end": 40}}},
  "order": ["footer_m9NzUG", "footer_utilities_jLGE8U"]}
 pathlib.Path("sections/footer-group.json").write_text(HEADER + json.dumps(footer, indent=2) + "\n")
 print("ok")

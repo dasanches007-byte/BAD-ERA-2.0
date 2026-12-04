@@ -25,11 +25,15 @@ photo = {
 d["sections"]["section"]["blocks"]["text_tqQTNE"]["settings"].update(
     {"font": "var(--font-heading--family)", "case": "uppercase"})
 
-# The owner's choice in the theme editor (2 Dec 2026): a picture behind the
-# collection title, from Files. An image picker, so it is swapped there.
+# The owner's choices in the theme editor. 2 Dec 2026: a picture behind the
+# collection title, from Files. 4 Dec 2026: a video there instead (the picture
+# is kept in its setting), and the product grid on white. All are pickers and
+# colours in the theme editor, so the owner changes them there.
 d["sections"]["section"]["settings"].update(
-    {"background_media": "image",
+    {"background_media": "video",
+     "video": "shopify://files/videos/gemini_generated_video_3396367C.mov",
      "background_image": "shopify://shop_images/F8B7E975-1D01-4B8E-8FF5-60B98E24FB33.png"})
+d["sections"]["main"]["settings"].update({"background_color": "#FFFFFF"})
 
 sections = {"hero_collection_bad_era": photo}
 sections.update(d["sections"])
