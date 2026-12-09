@@ -1,0 +1,315 @@
+{% comment %}
+  Section contract.
+  The BAD ERA landing (owner's choice, 9 Dec 2026: mockup 1, "Swipe"). The
+  owner's photos and videos fill the first screen, one to a screen on a phone
+  and three across on a computer. Visitors swipe, or use the arrows on a
+  computer; it turns by itself until someone touches it, and the pause button
+  stops everything that moves (the turning, the videos, the logo's flicker).
+  The logo and ENTER stay on top, inside the stitched seam. With no link
+  chosen, ENTER goes down the page to the next section.
+  Styles: assets/bad-era.css ("The landing"). Behaviour: assets/bad-era-landing.js.
+  @example
+  <!-- The first section of templates/index.json. Each slide is a block: a
+       photo, a video, or a video with a photo shown while it loads. -->
+{% endcomment %}
+
+{%- liquid
+  assign count = section.blocks.size
+  assign per_view_desktop = count | at_most: 3 | at_least: 1
+  assign desktop_vw = 100.0 | divided_by: per_view_desktop | ceil
+  assign sizes = '(min-width: 750px) ' | append: desktop_vw | append: 'vw, 100vw'
+  assign widths = '390, 600, 780, 1000, 1200, 1600, 2000'
+
+  assign moves = ''
+  if count > 1
+    assign moves = 'phone'
+  endif
+  if count > 3
+    assign moves = moves | append: ' desktop'
+  endif
+
+  assign has_video = false
+  for block in section.blocks
+    if block.settings.video != blank
+      assign has_video = true
+      break
+    endif
+  endfor
+
+  # The pause button shows wherever something moves by itself: the turning
+  # (where there is somewhere to turn to) and any video.
+  assign pause = ''
+  if has_video
+    assign pause = 'phone desktop'
+  elsif section.settings.autoplay
+    assign pause = moves
+  endif
+
+  assign after_id = 'BadEraLandingAfter-' | append: section.id
+  if section.settings.enter_link != blank
+    assign enter_href = section.settings.enter_link
+  else
+    assign enter_href = '#' | append: after_id
+  endif
+
+  assign logo = section.settings.logo
+  assign logo_alt = logo.alt | default: shop.name
+  assign total = count | prepend: '0' | slice: -2, 2
+-%}
+
+<script src="{{ 'bad-era-landing.js' | asset_url }}" type="module" fetchpriority="low"></script>
+
+<bad-era-landing-component
+  class="bad-era-landing"
+  data-moves="{{ moves | strip }}"
+  data-pause="{{ pause | strip }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-seconds="{{ section.settings.seconds }}"
+  style="--bad-era-landing-count: {{ count | at_least: 1 }};"
+>
+  <div
+    class="bad-era-landing__track"
+    ref="track"
+    role="region"
+    aria-label="{{ 'accessibility.slideshow' | t }}"
+    tabindex="0"
+  >
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign image = block.settings.image
+        assign video = block.settings.video
+        assign poster = image | default: video.preview_image
+
+        assign loading = 'lazy'
+        assign priority = 'auto'
+        if section.index == 1 and forloop.index <= per_view_desktop
+          assign loading = 'eager'
+          if forloop.first
+            assign priority = 'high'
+          endif
+        endif
+
+        assign focus = '50% 50%'
+        if image != blank and image.presentation.focal_point != blank
+          assign focus = image.presentation.focal_point
+        endif
+        assign focus_style = 'object-position: ' | append: focus | append: ';'
+
+        assign poster_alt = image.alt | default: ''
+        if video != blank
+          assign poster_alt = ''
+          assign video_label = video.alt | default: image.alt
+        endif
+      -%}
+      <div
+        class="bad-era-landing__slide"
+        ref="slides[]"
+        role="group"
+        aria-label="{{ 'accessibility.slide_status' | t: index: forloop.index, length: count }}"
+        {{ block.shopify_attributes }}
+      >
+        {%- if poster != blank -%}
+          {{
+            poster
+            | image_url: width: 2000
+            | image_tag:
+              widths: widths,
+              sizes: sizes,
+              loading: loading,
+              fetchpriority: priority,
+              alt: poster_alt,
+              class: 'bad-era-landing__media',
+              style: focus_style
+          }}
+        {%- elsif video == blank -%}
+          {{ 'hero-apparel-1' | placeholder_svg_tag: 'bad-era-landing__media bad-era-landing__placeholder' }}
+        {%- endif -%}
+
+        {%- if video != blank -%}
+          {%- liquid
+            assign hls = video.sources | where: 'format', 'm3u8'
+            assign mp4 = video.sources | where: 'format', 'mp4' | sort: 'height' | reverse
+          -%}
+          <video
+            class="bad-era-landing__media bad-era-landing__video"
+            ref="videos[]"
+            playsinline
+            muted
+            loop
+            preload="none"
+            disablepictureinpicture
+            {% if video_label != blank %}
+              aria-label="{{ video_label | escape }}"
+            {% else %}
+              aria-hidden="true"
+            {% endif %}
+          >
+            {%- for source in hls -%}
+              <source data-src="{{ source.url }}" type="{{ source.mime_type }}">
+            {%- endfor -%}
+            {%- for source in mp4 -%}
+              <source data-src="{{ source.url }}" type="{{ source.mime_type }}">
+            {%- endfor -%}
+          </video>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="bad-era-landing__shade" aria-hidden="true"></div>
+
+  <div class="bad-era-landing__center">
+    {%- if logo != blank -%}
+      <h1 class="bad-era-landing__logo">
+        {{
+          logo
+          | image_url: width: 1800
+          | image_tag: widths: '600, 900, 1200, 1800', sizes: '(min-width: 750px) 50vw, 78vw', loading: 'eager', alt: logo_alt
+        }}
+      </h1>
+    {%- endif -%}
+    {%- if section.settings.enter_label != blank -%}
+      <a class="button-unstyled bad-era-landing__enter" href="{{ enter_href }}">
+        {{- section.settings.enter_label | escape -}}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- if count > 0 -%}
+    <div class="bad-era-landing__hud">
+      <p class="bad-era-landing__count" aria-hidden="true">
+        <b ref="current">01</b> <span>/ {{ total }}</span>
+      </p>
+      <div class="bad-era-landing__ticks" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          <i ref="ticks[]" {% if forloop.first %}class="is-on"{% endif %}></i>
+        {%- endfor -%}
+      </div>
+      <div class="bad-era-landing__controls">
+        <button
+          type="button"
+          class="bad-era-landing__button bad-era-landing__toggle"
+          ref="toggle"
+          aria-label="{{ 'accessibility.slideshow_pause' | t }}"
+          data-label-pause="{{ 'accessibility.slideshow_pause' | t }}"
+          data-label-play="{{ 'accessibility.slideshow_play' | t }}"
+        >
+          <svg class="bad-era-landing__icon-pause" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7.25 4.5v11M12.75 4.5v11"/></svg>
+          <svg class="bad-era-landing__icon-play" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6.75 4.5v11L15.5 10z"/></svg>
+        </button>
+        <button
+          type="button"
+          class="bad-era-landing__button bad-era-landing__arrow"
+          ref="previous"
+          aria-label="{{ 'accessibility.slideshow_previous' | t }}"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 10H4.5M9 5.5 4.5 10 9 14.5"/></svg>
+        </button>
+        <button
+          type="button"
+          class="bad-era-landing__button bad-era-landing__arrow"
+          ref="next"
+          aria-label="{{ 'accessibility.slideshow_next' | t }}"
+        >
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 10h11.5M11 5.5l4.5 4.5-4.5 4.5"/></svg>
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+</bad-era-landing-component>
+<div id="{{ after_id }}" class="bad-era-landing__after" tabindex="-1"></div>
+
+{% schema %}
+{
+  "name": "BAD ERA landing",
+  "tag": "section",
+  "class": "bad-era-landing-section",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo and ENTER"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo",
+      "info": "The BAD ERA lockup flickers. Any other image stands still."
+    },
+    {
+      "type": "text",
+      "id": "enter_label",
+      "label": "ENTER label",
+      "default": "Enter"
+    },
+    {
+      "type": "url",
+      "id": "enter_link",
+      "label": "ENTER link",
+      "info": "Leave empty to go down the page."
+    },
+    {
+      "type": "header",
+      "content": "Slides"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add, remove and drag slides in the list on the left. Each slide takes a photo, a video, or both."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Turn by itself",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "seconds",
+      "label": "Seconds on each photo",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5,
+      "info": "A video stays until it has played once.",
+      "visible_if": "{{ section.settings.autoplay }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Set a focal point on the photo to choose what stays in view when it is cropped."
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Plays in place of the photo, without sound, on repeat. The photo shows while it loads. Videos filmed upright fill a phone best."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "BAD ERA landing",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

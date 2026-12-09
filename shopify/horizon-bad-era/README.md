@@ -36,13 +36,15 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 | File | Change |
 |---|---|
-| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the stitched seam on the hero, the products page photo and the statement slab, found by section id (`[id$='__hero_bad_era']`…); the flickering logo; the arrow link (ENTER on the home hero, "Shop the 3-pack" in the footer); the footer's turning bag; the drop's flip cards |
-| `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet; hides the footer on the entry page, and the footer's 3-pack card and link on the 3-pack's own page |
+| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the stitched seam on the hero, the products page photo and the statement slab, found by section id (`[id$='__hero_bad_era']`…); the flickering logo; the arrow link (ENTER on the landing and the entry hero, "Shop the 3-pack" in the footer); the footer's turning bag; the drop's flip cards; the landing |
+| `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet; hides the footer's 3-pack card and link on the 3-pack's own page. (Until the landing it also hid the footer on the home page.) |
 | `layout/theme.liquid` | Two lines: renders `bad-era-styles` last in `<head>`, so its overrides win |
 | `config/settings_data.json` | Palette near-black / bone / steel / hairline; BAD logo (white, black inverse); favicon; uppercase headings; pill buttons, variants and badges; square cards and inputs. The `Horizon` preset is kept untouched |
 | `sections/header-group.json` | Announcement "Limited drops. Quality over quantity."; uppercase menu; no country/language pickers; header transparent over the home hero |
 | `sections/footer-group.json` | White footer (owner's idea 6, 4 Dec 2026) that ends every page but the entry page on the 3-pack: the turning bag, the product's own name and price, "Shop the 3-pack →", then the owner's black BAD ERA lockup; a hairline above the copyright and policies. No email signup. Social links EMPTY (the owner's to give), no "Powered by Shopify" |
-| `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, flickering, "ENTER →" as a link, stitched seam) → the owner's 3-pack slab with one button to that product → Featured drops, three across on a computer and one per row on a phone |
+| `templates/index.json` | The landing (the owner's photos and videos to swipe through, the flickering lockup and "ENTER →" on top) → the drop, as the products page opens → Featured drops on white, three across on a computer and one per row on a phone → the footer. The entry hero (the owner's photograph, the lockup, ENTER, seam) and the 3-pack slab are kept, switched off |
+| `sections/bad-era-landing.liquid` | New. The landing: slides (each a photo, a video, or both) the owner adds, removes and orders in the theme editor; one to a screen on a phone, three across on a computer; turns by itself, with numbers, ticks, a pause button and, on a computer, arrows. Logo, ENTER label and link, turning and seconds are settings |
+| `assets/bad-era-landing.js` | New. The landing's script (Horizon's `Component`): the numbers, arrows and turning; videos load as they come near, restart each time they come into view and play only while seen; pause stops everything that moves |
 | `templates/collection.json` | The products page: the drop on white (the rugby and the zip hoodie, each a Flip card, then the email list for new drops and discounts) → the collection title over the owner's video → filters and the grid on white. The owner's black-and-white photo section is kept, switched off |
 | `blocks/bad-era-flip.liquid` | New. Flip card: a piece's front photo that turns to its back when tapped, clicked or toggled with the space bar. A checkbox, no script; both photos are image pickers. Its styles are in `bad-era.css` |
 
@@ -155,7 +157,37 @@ then `fileCreate`), because `upload_file` only opens a picker on the owner's
 device. "Rugby" and "Zip hoodie" are stand-in names until the owner names the
 pieces; the pieces are not products yet, so no price or button is shown.
 `tools/validate.py` needs Horizon plus this block: point `HORIZON` at a folder
-that links Horizon's files and `blocks/bad-era-flip.liquid` together.
+that links Horizon's files, `blocks/bad-era-flip.liquid` and
+`sections/bad-era-landing.liquid` together.
+
+**The landing, 9 Dec 2026 (owner's choice: mockup 1, "Swipe").** The owner
+asked whether to keep the ENTER gate or let the home page scroll, and for the
+first screen to flip through lifestyle photos and videos the owner chooses.
+Three mockups were made outside the theme; the owner chose the first, and to
+choose the photos and videos themselves. Built as `sections/bad-era-landing.liquid`
+with `assets/bad-era-landing.js`: the first screen is the owner's slides, one
+to a screen on a phone (swiped) and three across on a computer (arrows),
+under the flickering lockup and "ENTER →", inside the seam. It turns by itself
+every few seconds (5 by default); a video stays until it has played through
+once (up to 30 seconds). A touch holds it for 8 seconds, keyboard focus holds
+it, and the pause button (shown wherever anything moves by itself, as WCAG
+2.2.2 asks) stops the turning, the videos and the logo's flicker. With
+reduced motion nothing turns or plays until asked. The row is a native
+scroll-snap row, so it swipes before the script loads. ENTER now goes down the
+page to the drop (a link can be chosen instead), and the page carries on into
+the drop (`drop_bad_era`, the products page's own section, copied), Featured
+drops on white, and the footer, which the home page no longer hides. The
+slides to start with are the owner's own: the night-street video the entry page
+played on a phone, then the five photos of the mockup. The car photo is a copy
+trimmed of the black bands baked into the original file,
+`bad-era-world-car-dog-night-crop.jpg` (staged upload, 9 Dec 2026); the
+original is left in Files. The owner's videos are all horizontal (16:9), so a
+phone shows the middle of each; videos filmed upright fill a phone. The script
+was driven in a real browser against pages that mirror the section's markup,
+with Horizon's own `component.js` (30 checks: turning, video timing, restart,
+pause, keyboard hold, reduced motion, few slides); the theme's screenshots
+freeze motion. `tools/validate.py` now checks a section's own blocks (the
+slides) and `max_blocks`.
 
 **The products page photo, 2 Dec 2026 (owner's request).** Centred, the
 tall photograph showed only the chin across the wide slab on a computer. The

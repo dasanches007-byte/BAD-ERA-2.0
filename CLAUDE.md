@@ -980,9 +980,9 @@ replaces them.
   validate them against Horizon's schemas. Read its README first.
 - **`BAD ERA — Entry page` (`191422758995`) is the live theme** (published
   2 Dec 2026 at the owner's word): a copy of `Horizon` holding the entry page
-  (the hero alone: photo or phone video, flickering logo, ENTER; no footer)
-  and the products page ENTER and Catalog open (the owner's photo, then the
-  grid). `Horizon` (`190577082451`) is kept, unpublished, as the backup.
+  (the hero alone: photo or phone video, flickering logo, ENTER; no footer;
+  the landing below replaces it once published) and the products page ENTER
+  and Catalog open (the owner's photo, then the grid). `Horizon` (`190577082451`) is kept, unpublished, as the backup.
   Compare JSON files by content, not `checksumMd5`.
 - **Editing the live theme**: edits are saved as a version in the theme's
   history and reach customers only when published, and publishing is the
@@ -1041,6 +1041,21 @@ replaces them.
   separate ERA artwork, a typed ERA or a mask image (a mask that fails to
   load hides the whole logo). At most two darkenings a second; reduced
   motion shows the full lockup, still.
+- **The home page opens on the landing** (owner's choice, 9 Dec 2026, mockup
+  1 "Swipe"; saved as a version with the drop, published only at the owner's
+  word): `sections/bad-era-landing.liquid` + `assets/bad-era-landing.js`.
+  The owner's slides (each a photo, a video, or both, chosen in the theme
+  editor), one to a screen on a phone and three across on a computer, under
+  the flickering lockup and ENTER. It turns by itself; a video stays until it
+  has played through; a touch or keyboard focus holds it; the pause button
+  (WCAG 2.2.2) stops the turning, the videos and the flicker; reduced motion
+  starts it paused. ENTER goes down the page. Below it: the drop (the products
+  page's section, copied), Featured drops on white, then the footer, which the
+  home page no longer hides. The entry hero is kept, switched off. The theme
+  screenshot freezes motion, so the script is tested locally against pages
+  that mirror the section's markup with Horizon's `component.js`. Scripts
+  sent through `theme_bash` must not contain `||` (the store's network filter
+  may refuse them).
 - **Products are created inside the fulfillment app** (Apliiq / Tapstitch /
   Printful) so each order reaches the manufacturer; never hand-made in Shopify.
 - The Toji-style fitted heavyweight tee is not available on demand (heavy

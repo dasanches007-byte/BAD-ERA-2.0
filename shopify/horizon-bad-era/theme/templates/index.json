@@ -9,171 +9,357 @@
  */
 {
   "sections": {
-    "hero_bad_era": {
-      "type": "hero",
-      "name": "t:names.hero",
+    "landing_bad_era": {
+      "type": "bad-era-landing",
+      "name": "BAD ERA landing",
       "blocks": {
-        "image_lockup": {
-          "type": "image",
-          "name": "t:names.image",
+        "slide_street_video": {
+          "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/bad-era-primary-white.png",
-            "link": "",
-            "image_ratio": "adapt",
-            "width": "custom",
-            "custom_width": 62,
-            "width_mobile": "custom",
-            "custom_width_mobile": 86,
+            "video": "shopify://files/videos/copy_00A6DCE9-8F85-4855-8843-EE559BB7A7E7.mov"
+          }
+        },
+        "slide_car_dog": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/bad-era-world-car-dog-night-crop.jpg"
+          }
+        },
+        "slide_after_hours": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/bad-era-after-hours-tee-look.png"
+          }
+        },
+        "slide_prelaunch": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/bad-era-prelaunch-tee-editorial.jpg"
+          }
+        },
+        "slide_friends": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/bad-era-world-night-with-friends.png"
+          }
+        },
+        "slide_portrait": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/IMG_9779.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "slide_street_video",
+        "slide_car_dog",
+        "slide_after_hours",
+        "slide_prelaunch",
+        "slide_friends",
+        "slide_portrait"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/bad-era-primary-white.png",
+        "enter_label": "Enter",
+        "enter_link": "",
+        "autoplay": true,
+        "seconds": 5
+      }
+    },
+    "drop_bad_era": {
+      "type": "section",
+      "name": "The drop",
+      "blocks": {
+        "group_pieces": {
+          "type": "group",
+          "name": "Pieces",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "flex-end",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
             "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
             "border": "none",
             "border_width": 1,
             "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
             "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "flip_rugby": {
+              "type": "bad-era-flip",
+              "settings": {
+                "front_image": "shopify://shop_images/bad-era-rugby-front.jpg",
+                "back_image": "shopify://shop_images/bad-era-rugby-back.jpg",
+                "label": "Rugby"
+              },
+              "blocks": {}
+            },
+            "flip_zip_hoodie": {
+              "type": "bad-era-flip",
+              "settings": {
+                "front_image": "shopify://shop_images/bad-era-zip-hoodie-front.jpg",
+                "back_image": "shopify://shop_images/bad-era-zip-hoodie-back.jpg",
+                "label": "Zip hoodie"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "flip_rugby",
+            "flip_zip_hoodie"
+          ]
+        },
+        "text_hint": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Tap to see the back</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.75rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "balance",
+            "text_color": "#6B6A66",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 6,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {}
         },
-        "button_shop": {
-          "type": "button",
-          "name": "t:names.button",
+        "divider_list": {
+          "type": "_divider",
           "settings": {
-            "label": "enter",
-            "link": "shopify://collections/shop-all",
-            "open_in_new_tab": false,
-            "style_class": "button-unstyled",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "#121211",
-            "custom_button_border": "#121211",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "image_lockup",
-        "button_shop"
-      ],
-      "settings": {
-        "media_type_1": "image",
-        "image_1": "shopify://shop_images/IMG_9779.jpg",
-        "video_1": "shopify://files/videos/copy_28C6C9CC-FC5A-4DE2-8988-582CA54A9775.mov",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": true,
-        "media_type_1_mobile": "video",
-        "image_1_mobile": "shopify://shop_images/IMG_9779.jpg",
-        "video_1_mobile": "shopify://files/videos/copy_00A6DCE9-8F85-4855-8843-EE559BB7A7E7.mov",
-        "media_type_2_mobile": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 36,
-        "section_width": "full-width",
-        "section_height": "full-screen",
-        "section_height_custom": 100,
-        "toggle_overlay": true,
-        "overlay_color": "#00000059",
-        "overlay_style": "gradient",
-        "gradient_direction": "to top",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 40,
-        "padding-block-end": 40
-      }
-    },
-    "statement_bad_era": {
-      "type": "section",
-      "name": "t:names.section",
-      "blocks": {
-        "text_statement": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "",
-            "width": "100%",
-            "max_width": "none",
-            "alignment": "center",
-            "type_preset": "h1",
-            "font": "var(--font-heading--family)",
-            "font_size": "1rem",
-            "line_height": "tight",
-            "letter_spacing": "normal",
-            "case": "uppercase",
-            "wrap": "balance",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0,
-            "text_color": "#f4f1ea"
+            "thickness": 1,
+            "corner_radius": "square",
+            "divider_color": "#E2E2E2",
+            "width_percent": 100,
+            "padding-block-start": 16,
+            "padding-block-end": 16
           },
           "blocks": {}
         },
-        "button_collection": {
-          "type": "button",
-          "name": "t:names.button",
+        "group_list": {
+          "type": "group",
+          "name": "The list",
           "settings": {
-            "label": "3 pack perfect Tee",
-            "link": "shopify://products/3-pack-perfect-tee-s",
+            "content_direction": "column",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 10,
+            "width": "custom",
+            "custom_width": 36,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "link": "",
             "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "#f4f1ea",
-            "custom_button_border": "#f4f1ea",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
-          "blocks": {}
+          "blocks": {
+            "text_list_title": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Get on the list</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_list_note": {
+              "type": "text",
+              "settings": {
+                "text": "<p>New drops and discounts, first.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#6B6A66",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "email_list": {
+              "type": "email-signup",
+              "settings": {
+                "width": "fill",
+                "custom_width": 100,
+                "heading": "",
+                "heading_preset": "h3",
+                "border_style": "underline",
+                "input_style": "custom",
+                "border_width": 1,
+                "border_radius": 0,
+                "input_background_color": "rgba(0,0,0,0)",
+                "input_text_color": "#121211",
+                "input_border_color": "#121211",
+                "input_type_preset": "paragraph",
+                "style_class": "button-unstyled",
+                "custom_button_background": "#121211",
+                "custom_button_text": "#FFFFFF",
+                "custom_button_border": "#121211",
+                "link_text_color": "#121211",
+                "display_type": "arrow",
+                "label": "Sign up",
+                "integrated_button": true,
+                "button_type_preset": "paragraph",
+                "padding-block-start": 12,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_list_small": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Unsubscribe anytime.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.75rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "balance",
+                "text_color": "#6B6A66",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_list_title",
+            "text_list_note",
+            "email_list",
+            "text_list_small"
+          ]
         }
       },
       "block_order": [
-        "text_statement",
-        "button_collection"
+        "group_pieces",
+        "text_hint",
+        "divider_list",
+        "group_list"
       ],
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
-        "horizontal_alignment": "center",
+        "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 32,
-        "section_width": "full-width",
-        "section_height": "large",
-        "section_height_custom": 60,
-        "background_media": "image",
-        "background_color": "#2d2d2d",
-        "background_image": "shopify://shop_images/BAD_Three_Pack_Transparent.webp",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#FFFFFF",
+        "video_position": "cover",
         "background_image_position": "cover",
-        "toggle_overlay": true,
-        "overlay_color": "#cfcfcf",
-        "overlay_style": "gradient",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
         "gradient_direction": "to top",
         "border": "none",
         "border_width": 1,
         "border_opacity": 100,
+        "border_color": "",
         "border_radius": 0,
-        "padding-block-start": 96,
-        "padding-block-end": 96
-      },
-      "disabled": true
+        "padding-block-start": 40,
+        "padding-block-end": 48
+      }
     },
     "product_list_fa6P9H": {
       "type": "product-list",
@@ -358,14 +544,183 @@
         "horizontal_alignment": "flex-start",
         "gap": 28,
         "padding-block-start": 72,
-        "padding-block-end": 80
+        "padding-block-end": 80,
+        "background_color": "#FFFFFF"
+      }
+    },
+    "hero_bad_era": {
+      "type": "hero",
+      "name": "t:names.hero",
+      "blocks": {
+        "image_lockup": {
+          "type": "image",
+          "name": "t:names.image",
+          "settings": {
+            "image": "shopify://shop_images/bad-era-primary-white.png",
+            "link": "",
+            "image_ratio": "adapt",
+            "width": "custom",
+            "custom_width": 62,
+            "width_mobile": "custom",
+            "custom_width_mobile": 86,
+            "height": "fit",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_shop": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "enter",
+            "link": "shopify://collections/shop-all",
+            "open_in_new_tab": false,
+            "style_class": "button-unstyled",
+            "custom_button_background": "rgba(0,0,0,0)",
+            "custom_button_text": "#121211",
+            "custom_button_border": "#121211",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "image_lockup",
+        "button_shop"
+      ],
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/IMG_9779.jpg",
+        "video_1": "shopify://files/videos/copy_28C6C9CC-FC5A-4DE2-8988-582CA54A9775.mov",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": true,
+        "media_type_1_mobile": "video",
+        "image_1_mobile": "shopify://shop_images/IMG_9779.jpg",
+        "video_1_mobile": "shopify://files/videos/copy_00A6DCE9-8F85-4855-8843-EE559BB7A7E7.mov",
+        "media_type_2_mobile": "image",
+        "link": "",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 36,
+        "section_width": "full-width",
+        "section_height": "full-screen",
+        "section_height_custom": 100,
+        "toggle_overlay": true,
+        "overlay_color": "#00000059",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      },
+      "disabled": true
+    },
+    "statement_bad_era": {
+      "type": "section",
+      "name": "t:names.section",
+      "blocks": {
+        "text_statement": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "",
+            "width": "100%",
+            "max_width": "none",
+            "alignment": "center",
+            "type_preset": "h1",
+            "font": "var(--font-heading--family)",
+            "font_size": "1rem",
+            "line_height": "tight",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "balance",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "text_color": "#f4f1ea"
+          },
+          "blocks": {}
+        },
+        "button_collection": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "3 pack perfect Tee",
+            "link": "shopify://products/3-pack-perfect-tee-s",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "rgba(0,0,0,0)",
+            "custom_button_text": "#f4f1ea",
+            "custom_button_border": "#f4f1ea",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_statement",
+        "button_collection"
+      ],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "center",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
+        "section_width": "full-width",
+        "section_height": "large",
+        "section_height_custom": 60,
+        "background_media": "image",
+        "background_color": "#2d2d2d",
+        "background_image": "shopify://shop_images/BAD_Three_Pack_Transparent.webp",
+        "background_image_position": "cover",
+        "toggle_overlay": true,
+        "overlay_color": "#cfcfcf",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 96,
+        "padding-block-end": 96
       },
       "disabled": true
     }
   },
   "order": [
+    "landing_bad_era",
+    "drop_bad_era",
+    "product_list_fa6P9H",
     "hero_bad_era",
-    "statement_bad_era",
-    "product_list_fa6P9H"
+    "statement_bad_era"
   ]
 }

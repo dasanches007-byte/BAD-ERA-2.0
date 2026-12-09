@@ -182,7 +182,7 @@ button.shopify-payment-button__button--unbranded {
   }
 }
 
-/* --- The arrow link: the entry page's ENTER, the footer's last look ------
+/* --- The arrow link: ENTER on the landing, the footer's last look ---------
    The owner's choice (2 Dec 2026, "Arrow"): no pill. The words in small
    tracked capitals, an arrow after them, and one fine line under both. Used
    by ENTER on the home hero and by "Shop the 3-pack" at the end of every
@@ -193,7 +193,7 @@ button.shopify-payment-button__button--unbranded {
    that cannot hide it from them keep the first `content`. On hover and
    keyboard focus the arrow steps forward. The line and arrow take the
    text's colour: bone on the hero's photo, near-black on the white footer. */
-:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled {
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG'], .bad-era-landing) .button-unstyled {
   display: inline-flex;
   align-items: center;
   gap: 0.625em;
@@ -210,7 +210,7 @@ button.shopify-payment-button__button--unbranded {
   text-decoration: none;
 }
 
-:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled::after {
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG'], .bad-era-landing) .button-unstyled::after {
   content: '\2192';
   content: '\2192' / '';
   font-size: 1.2em;
@@ -220,17 +220,17 @@ button.shopify-payment-button__button--unbranded {
   transition: transform 0.25s ease;
 }
 
-:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled:is(:hover, :focus-visible)::after {
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG'], .bad-era-landing) .button-unstyled:is(:hover, :focus-visible)::after {
   transform: translate(0.25em, -0.07em);
 }
 
-:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled:focus-visible {
+:is([id$='__hero_bad_era'], [id$='__footer_m9NzUG'], .bad-era-landing) .button-unstyled:focus-visible {
   outline: 1.5px solid currentColor;
   outline-offset: 0.5rem;
 }
 
 @media screen and (min-width: 750px) {
-  :is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled {
+  :is([id$='__hero_bad_era'], [id$='__footer_m9NzUG'], .bad-era-landing) .button-unstyled {
     font-size: 0.9375rem;
   }
 }
@@ -266,7 +266,7 @@ button.shopify-payment-button__button--unbranded {
 /* --- Motion --------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   :is(.button, .button-secondary, .button-custom),
-  :is([id$='__hero_bad_era'], [id$='__footer_m9NzUG']) .button-unstyled::after {
+  :is([id$='__hero_bad_era'], [id$='__footer_m9NzUG'], .bad-era-landing) .button-unstyled::after {
     transition: none;
   }
 }
@@ -354,6 +354,351 @@ button.shopify-payment-button__button--unbranded {
 
 @media (prefers-reduced-motion: reduce) {
   .bad-era-flip__inner {
+    transition: none;
+  }
+}
+
+/* --- The landing -----------------------------------------------------------
+   The home page's first screen (owner's choice, 9 Dec 2026: mockup 1,
+   "Swipe"): the owner's photos and videos, one to a screen on a phone and
+   three across on a computer, under the logo and ENTER, inside the seam.
+   sections/bad-era-landing.liquid holds the markup and its settings, and
+   assets/bad-era-landing.js the turning, the numbers and the videos. The row
+   is a native scroll-snap row, so it swipes before any script loads.
+
+   It fills the screen under the announcement bar (the same sum the entry
+   hero used), and the see-through menu row lies over its top. The shade
+   keeps the menu, logo and numbers legible on any photo; decoration never
+   takes a touch, so a swipe anywhere on the photos turns them. */
+.bad-era-landing {
+  --bad-era-landing-gap: 0px;
+  --bad-era-landing-per-view: 1;
+  --bad-era-landing-inset: 14px;
+  --bad-era-landing-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  display: block;
+  isolation: isolate;
+  height: calc(100svh - (var(--header-group-height, 0px) - var(--header-height, 0px)));
+  min-height: 30rem;
+  overflow: hidden;
+  background-color: var(--bad-era-ink);
+  color: var(--bad-era-bone);
+}
+
+.bad-era-landing__track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: var(--bad-era-landing-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.bad-era-landing__track::-webkit-scrollbar {
+  display: none;
+}
+
+.bad-era-landing__track:focus-visible {
+  outline: 1.5px solid var(--bad-era-bone);
+  outline-offset: -0.375rem;
+}
+
+.bad-era-landing__slide {
+  position: relative;
+  flex: 0 0
+    calc((100% - var(--bad-era-landing-gap) * (var(--bad-era-landing-per-view) - 1)) / var(--bad-era-landing-per-view));
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background-color: var(--bad-era-ink);
+}
+
+.bad-era-landing__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bad-era-landing__placeholder {
+  background-color: #1b1a18;
+  fill: rgb(244 241 234 / 0.12);
+}
+
+/* A video lies over its photo and shows once it is playing. */
+.bad-era-landing__video {
+  opacity: 0;
+  transition: opacity 0.3s var(--bad-era-landing-ease);
+}
+
+.bad-era-landing__video.is-playing {
+  opacity: 1;
+}
+
+.bad-era-landing__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.38), rgb(0 0 0 / 0) 26%),
+    linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 58%);
+  pointer-events: none;
+}
+
+.bad-era-landing::after {
+  content: '';
+  position: absolute;
+  inset: var(--bad-era-landing-inset);
+  z-index: 3;
+  border: 1.5px dashed var(--bad-era-seam);
+  pointer-events: none;
+}
+
+.bad-era-landing__center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  pointer-events: none;
+}
+
+.bad-era-landing__center a {
+  pointer-events: auto;
+}
+
+.bad-era-landing__logo {
+  position: relative;
+  width: min(78vw, 21.25rem);
+  margin: 0;
+  line-height: 0;
+}
+
+.bad-era-landing__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bad-era-landing__enter {
+  color: var(--bad-era-bone);
+}
+
+/* The logo's flicker, as on the entry hero: the approved lockup cut in two by
+   one rectangle (snippets/bad-era-styles.liquid), BAD holding and ERA lit
+   beside it. Only while the image is the lockup. The pause button stops it
+   on the full lockup, and reduced motion never starts it. */
+@media (prefers-reduced-motion: no-preference) {
+  .bad-era-landing__logo > img[src*='bad-era-primary-white'] {
+    clip-path: var(--bad-era-lockup-bad, none);
+    animation: bad-era-flicker-bad 5s steps(1, end) infinite;
+  }
+
+  .bad-era-landing__logo:has(> img[src*='bad-era-primary-white'])::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    aspect-ratio: 863 / 270;
+    background: var(--bad-era-lockup, none) top center / 100% auto no-repeat;
+    clip-path: var(--bad-era-lockup-era, none);
+    opacity: 0;
+    pointer-events: none;
+    animation: bad-era-flicker-era 5s steps(1, end) infinite;
+  }
+
+  .bad-era-landing[data-paused] .bad-era-landing__logo > img {
+    animation: none;
+  }
+
+  .bad-era-landing[data-paused] .bad-era-landing__logo::after {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Where you are, and the buttons: numbers on the left, ticks in the middle,
+   pause (and the arrows on a computer) on the right. */
+.bad-era-landing__hud {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(var(--bad-era-landing-inset) + 0.75rem);
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: calc(var(--bad-era-landing-inset) + 1rem);
+  pointer-events: none;
+}
+
+.bad-era-landing__count {
+  grid-column: 1;
+  margin: 0;
+  font-family: var(--font-body--family);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+.bad-era-landing__count span {
+  opacity: 0.55;
+}
+
+.bad-era-landing__ticks {
+  grid-column: 2;
+  gap: 0.375rem;
+}
+
+.bad-era-landing__ticks i {
+  display: block;
+  width: 1.125rem;
+  height: 1.5px;
+  background-color: rgb(244 241 234 / 0.42);
+  transition: background-color 0.25s var(--bad-era-landing-ease);
+}
+
+.bad-era-landing__ticks i.is-on {
+  background-color: var(--bad-era-bone);
+}
+
+.bad-era-landing__controls {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  pointer-events: auto;
+}
+
+.bad-era-landing__button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--bad-era-bone);
+  cursor: pointer;
+  transition: transform 0.12s var(--bad-era-landing-ease);
+}
+
+.bad-era-landing__button:active {
+  transform: scale(0.93);
+}
+
+.bad-era-landing__button:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 2px;
+}
+
+.bad-era-landing__button svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.bad-era-landing__arrow {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.bad-era-landing__icon-play,
+.bad-era-landing[data-paused] .bad-era-landing__icon-pause {
+  display: none;
+}
+
+.bad-era-landing[data-paused] .bad-era-landing__icon-play {
+  display: block;
+}
+
+/* Each part shows only where there is somewhere to go (data-moves) or
+   something moving by itself (data-pause): one slide on a phone, or three
+   or fewer on a computer, stand still with no numbers or arrows. */
+.bad-era-landing__count,
+.bad-era-landing__ticks,
+.bad-era-landing__arrow,
+.bad-era-landing__toggle {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .bad-era-landing[data-moves~='phone'] .bad-era-landing__count {
+    display: block;
+  }
+
+  .bad-era-landing[data-moves~='phone'] .bad-era-landing__ticks {
+    display: flex;
+  }
+
+  .bad-era-landing[data-pause~='phone'] .bad-era-landing__toggle {
+    display: grid;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .bad-era-landing {
+    --bad-era-landing-gap: 3px;
+    --bad-era-landing-per-view: min(3, var(--bad-era-landing-count, 1));
+  }
+
+  .bad-era-landing__logo {
+    width: min(50vw, 45rem);
+  }
+
+  .bad-era-landing__hud {
+    padding-inline: calc(var(--bad-era-landing-inset) + 1.5rem);
+  }
+
+  .bad-era-landing[data-moves~='desktop'] .bad-era-landing__count {
+    display: block;
+  }
+
+  .bad-era-landing[data-moves~='desktop'] .bad-era-landing__ticks {
+    display: flex;
+  }
+
+  .bad-era-landing[data-moves~='desktop'] .bad-era-landing__arrow {
+    display: grid;
+  }
+
+  .bad-era-landing[data-pause~='desktop'] .bad-era-landing__toggle {
+    display: grid;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .bad-era-landing {
+    --bad-era-landing-inset: 22px;
+  }
+}
+
+/* ENTER with no link chosen lands here: the top of whatever comes next. */
+.bad-era-landing__after {
+  display: block;
+  height: 0;
+}
+
+.bad-era-landing__after:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bad-era-landing__video,
+  .bad-era-landing__ticks i,
+  .bad-era-landing__button {
     transition: none;
   }
 }

@@ -21,11 +21,15 @@ def check_settings(where, schema, settings):
         if d["type"] == "range" and isinstance(v, (int, float)):
             if not (d["min"] <= v <= d["max"]): problems.append(f"{where}: {k}={v} outside {d['min']}..{d['max']}")
         if d["type"] in ("select", "range") and isinstance(v, bool): problems.append(f"{where}: {k} bool")
-def walk_blocks(where, blocks):
+def walk_blocks(where, blocks, local=None):
+    # local: blocks a section defines in its own schema (sections/bad-era-landing.liquid's slides)
     for bid, b in blocks.items():
         typ = b["type"]
-        try: sch = schema_of("block", typ)
-        except FileNotFoundError: problems.append(f"{where}/{bid}: no block {typ}"); continue
+        if local and typ in local:
+            sch = local[typ]
+        else:
+            try: sch = schema_of("block", typ)
+            except FileNotFoundError: problems.append(f"{where}/{bid}: no block {typ}"); continue
         check_settings(f"{where}/{bid}({typ})", sch, b.get("settings", {}))
         walk_blocks(f"{where}/{bid}", b.get("blocks", {}))
         order = b.get("block_order", list(b.get("blocks", {}).keys()))
@@ -36,7 +40,10 @@ for f in sys.argv[1:]:
     for sid, s in d["sections"].items():
         sch = schema_of("section", s["type"])
         check_settings(f"{f}:{sid}({s['type']})", sch, s.get("settings", {}))
-        walk_blocks(f"{f}:{sid}", s.get("blocks", {}))
+        local = {b["type"]: b for b in sch.get("blocks", []) if "name" in b}
+        walk_blocks(f"{f}:{sid}", s.get("blocks", {}), local)
+        if sch.get("max_blocks") and len(s.get("blocks", {})) > sch["max_blocks"]:
+            problems.append(f"{f}:{sid}: more than {sch['max_blocks']} blocks")
         css = "".join(s.get("custom_css", []))
         if len(css) > 500: problems.append(f"{f}:{sid}: custom CSS is {len(css)} characters (Shopify allows 500)")
         static_only = all(b.get("static") for b in s.get("blocks", {}).values())
