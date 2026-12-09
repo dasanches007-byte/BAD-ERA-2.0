@@ -1,0 +1,83 @@
+{%- comment -%}
+  BAD ERA: a piece that turns over when tapped (owner's choice, 9 Dec 2026:
+  mockup 1, "Side by side"). The front shows first. A tap, a click or the
+  space bar turns it to show the back, and again to show the front.
+
+  No script: the turn is a checkbox inside the photo's label, so it works
+  before any JavaScript loads and in the theme editor. Both photos are image
+  pickers, so the owner swaps them in the theme editor with no code. Anyone
+  who asks for reduced motion sees the faces swap without the turn. Its
+  styles live in assets/bad-era.css with every other BAD ERA rule.
+{%- endcomment -%}
+{%- liquid
+  assign front = block.settings.front_image
+  assign back = block.settings.back_image
+  assign name = block.settings.label | default: 'piece'
+  assign toggle_label = 'Show the back of the ' | append: name
+  assign sizes = '(min-width: 750px) 360px, 46vw'
+  assign widths = '240, 360, 480, 720, 960'
+-%}
+<figure class="bad-era-flip" {{ block.shopify_attributes }}>
+  <label class="bad-era-flip__card">
+    <input
+      type="checkbox"
+      class="bad-era-flip__toggle"
+      aria-label="{{ toggle_label | escape }}"
+      {% if back == blank %}
+        disabled
+      {% endif %}
+    >
+    <span class="bad-era-flip__inner">
+      {%- if front != blank -%}
+        {{
+          front
+          | image_url: width: 960
+          | image_tag: class: 'bad-era-flip__face', widths: widths, sizes: sizes, loading: 'eager', alt: front.alt
+        }}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'bad-era-flip__face bad-era-flip__placeholder' }}
+      {%- endif -%}
+      {%- if back != blank -%}
+        {{
+          back
+          | image_url: width: 960
+          | image_tag: class: 'bad-era-flip__face bad-era-flip__face--back', widths: widths, sizes: sizes, loading: 'lazy', alt: back.alt
+        }}
+      {%- endif -%}
+    </span>
+  </label>
+  {%- if block.settings.label != blank -%}
+    <figcaption class="bad-era-flip__label">{{ block.settings.label | escape }}</figcaption>
+  {%- endif -%}
+</figure>
+
+{% schema %}
+{
+  "name": "Flip card",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "front_image",
+      "label": "Front photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "back_image",
+      "label": "Back photo",
+      "info": "Shown when the piece is tapped."
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Name",
+      "default": "Piece"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Flip card"
+    }
+  ]
+}
+{% endschema %}

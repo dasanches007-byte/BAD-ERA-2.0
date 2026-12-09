@@ -1024,6 +1024,15 @@ replaces them.
   Liquid with `loading: 'lazy'`: Horizon's image block writes no `loading`,
   so it would fetch the 3.7 MB file with every page. On the 3-pack's own page
   the card and link are hidden, so the footer never points at its own page.
+- **The products page opens on the drop** (owner's choice, 9 Dec 2026,
+  mockup 1 "Side by side"; saved as a version, published only at the owner's
+  word): on white, the rugby and the zip hoodie side by side, each a Flip card
+  (`blocks/bad-era-flip.liquid`, a checkbox with no script) that turns to its
+  back when tapped, then the email list ("Get on the list", Horizon's email
+  signup). The owner's photo section above the title is kept, switched off.
+  The four photos are in Files (`bad-era-rugby-*`, `bad-era-zip-hoodie-*`):
+  the owner's own, backgrounds made pure white. "Rugby" and "Zip hoodie" are
+  stand-in names; the pieces are not products yet, so no price is shown.
 - **The home hero's logo flickers** (owner's choice, 2 Dec 2026, "Light up",
   looping): BAD holds, ERA flickers on beside it and off again, every five
   seconds. Showing ERA on and off is the owner's own exception, for this hero

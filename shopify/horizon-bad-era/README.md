@@ -36,13 +36,15 @@ are kept here, in `theme/`, at the paths they have in the theme.
 
 | File | Change |
 |---|---|
-| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the stitched seam on the hero, the products page photo and the statement slab, found by section id (`[id$='__hero_bad_era']`…); the flickering logo; the arrow link (ENTER on the home hero, "Shop the 3-pack" in the footer); the footer's turning bag |
+| `assets/bad-era.css` | New. Poster voice on every heading preset (condensed Archivo, 800, capitals, widened word spaces), tracked small capitals for menu and labels, pill lettering and the 1.5px outline; the stitched seam on the hero, the products page photo and the statement slab, found by section id (`[id$='__hero_bad_era']`…); the flickering logo; the arrow link (ENTER on the home hero, "Shop the 3-pack" in the footer); the footer's turning bag; the drop's flip cards |
 | `snippets/bad-era-styles.liquid` | New. Loads the font and exposes the cement textures from Files as CSS variables, then the stylesheet; hides the footer on the entry page, and the footer's 3-pack card and link on the 3-pack's own page |
 | `layout/theme.liquid` | Two lines: renders `bad-era-styles` last in `<head>`, so its overrides win |
 | `config/settings_data.json` | Palette near-black / bone / steel / hairline; BAD logo (white, black inverse); favicon; uppercase headings; pill buttons, variants and badges; square cards and inputs. The `Horizon` preset is kept untouched |
 | `sections/header-group.json` | Announcement "Limited drops. Quality over quantity."; uppercase menu; no country/language pickers; header transparent over the home hero |
 | `sections/footer-group.json` | White footer (owner's idea 6, 4 Dec 2026) that ends every page but the entry page on the 3-pack: the turning bag, the product's own name and price, "Shop the 3-pack →", then the owner's black BAD ERA lockup; a hairline above the copyright and policies. No email signup. Social links EMPTY (the owner's to give), no "Powered by Shopify" |
 | `templates/index.json` | Hero (the owner's photograph, the BAD ERA lockup as an image, flickering, "ENTER →" as a link, stitched seam) → the owner's 3-pack slab with one button to that product → Featured drops, three across on a computer and one per row on a phone |
+| `templates/collection.json` | The products page: the drop on white (the rugby and the zip hoodie, each a Flip card, then the email list for new drops and discounts) → the collection title over the owner's video → filters and the grid on white. The owner's black-and-white photo section is kept, switched off |
+| `blocks/bad-era-flip.liquid` | New. Flip card: a piece's front photo that turns to its back when tapped, clicked or toggled with the space bar. A checkbox, no script; both photos are image pickers. Its styles are in `bad-era.css` |
 
 The wording is the site's approved wording. "Fast & reliable shipping" was
 left out on purpose: made-to-order pieces take days to produce, so it would be
@@ -127,6 +129,33 @@ an extra "360°" photo on the product page only. Both are product photos (store
 data: Shopify admin, or the Admin API's `fileUpdate` with `referencesToAdd`
 and `productReorderMedia`), so they reach the store at once, with no theme
 publish.
+
+**The drop, 9 Dec 2026 (owner's choice: mockup 1, "Side by side").** The
+owner sent four photos (a striped rugby and a washed zip hoodie, front and
+back) and asked for them in place of the photo above the products page title,
+fronts first, each turning to its back when tapped, with an email sign-up
+under them, on white. Three mockups were made outside the theme (local pages
+using the owner's photos over the real header and grid); the owner chose the
+first. Built as the `drop_bad_era` section (Horizon's generic Section, white):
+a row of two Flip cards (`blocks/bad-era-flip.liquid`), "Tap to see the back",
+a hairline, then the list: "Get on the list", "New drops and discounts,
+first.", Horizon's email signup with an underline and an arrow (sign-ups
+become Shopify customers who accept marketing), and "Unsubscribe anytime."
+The flip is a checkbox over the photo, so it needs no script and works in the
+theme editor; reduced motion swaps the faces without the turn. Its styles
+live in `bad-era.css`: written as the block's own `{% stylesheet %}` they were
+not applied in the theme's unsaved preview (fronts and backs stacked, the
+checkbox showing). The back view was checked by previewing with the boxes
+ticked, then unticked again (MD5). The photos are
+in Files as `bad-era-rugby-front.jpg`, `bad-era-rugby-back.jpg`,
+`bad-era-zip-hoodie-front.jpg` and `bad-era-zip-hoodie-back.jpg`: the owner's
+images with their off-white backgrounds made pure white and the empty space
+cropped, uploaded with the Admin API's staged uploads (`stagedUploadsCreate`,
+then `fileCreate`), because `upload_file` only opens a picker on the owner's
+device. "Rugby" and "Zip hoodie" are stand-in names until the owner names the
+pieces; the pieces are not products yet, so no price or button is shown.
+`tools/validate.py` needs Horizon plus this block: point `HORIZON` at a folder
+that links Horizon's files and `blocks/bad-era-flip.liquid` together.
 
 **The products page photo, 2 Dec 2026 (owner's request).** Centred, the
 tall photograph showed only the chin across the wide slab on a computer. The
