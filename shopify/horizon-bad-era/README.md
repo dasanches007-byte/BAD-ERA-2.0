@@ -15,7 +15,9 @@ are kept here, in `theme/`, at the paths they have in the theme.
 - **Theme:** `BAD ERA — Entry page`
   (`gid://shopify/OnlineStoreTheme/191422758995`), the live theme since the
   owner said publish on 2 Dec 2026: a copy of `Horizon` made that day,
-  holding everything below. `Horizon` (`…/190577082451`) is kept,
+  holding everything below. The landing and the drop were published on
+  10 Dec 2026 at the owner's word; the live files were checked against these
+  afterwards (MD5, and the JSON by content). `Horizon` (`…/190577082451`) is kept,
   unpublished, as the backup (`Drive` too). Publishing is the owner's
   decision every time.
 - **Images**, already in the store's Files (uploaded 13 Nov 2026 from
@@ -160,7 +162,7 @@ pieces; the pieces are not products yet, so no price or button is shown.
 that links Horizon's files, `blocks/bad-era-flip.liquid` and
 `sections/bad-era-landing.liquid` together.
 
-**The landing, 9 Dec 2026 (owner's choice: mockup 1, "Swipe").** The owner
+**The landing, 9 Dec 2026 (owner's choice: mockup 1, "Swipe"; published 10 Dec 2026).** The owner
 asked whether to keep the ENTER gate or let the home page scroll, and for the
 first screen to flip through lifestyle photos and videos the owner chooses.
 Three mockups were made outside the theme; the owner chose the first, and to

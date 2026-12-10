@@ -979,10 +979,11 @@ replaces them.
   differ from Shopify's Horizon 4.5.0, plus tools that regenerate and
   validate them against Horizon's schemas. Read its README first.
 - **`BAD ERA — Entry page` (`191422758995`) is the live theme** (published
-  2 Dec 2026 at the owner's word): a copy of `Horizon` holding the entry page
-  (the hero alone: photo or phone video, flickering logo, ENTER; no footer;
-  the landing below replaces it once published) and the products page ENTER
-  and Catalog open (the owner's photo, then the grid). `Horizon` (`190577082451`) is kept, unpublished, as the backup.
+  2 Dec 2026 at the owner's word; the landing and the drop published 10 Dec
+  2026, also at the owner's word): a copy of `Horizon` whose home page opens
+  on the landing (below) and whose products page opens on the drop. The
+  entry hero (photo or phone video, flickering logo, ENTER) is kept in the
+  home template, switched off. `Horizon` (`190577082451`) is kept, unpublished, as the backup.
   Compare JSON files by content, not `checksumMd5`.
 - **Editing the live theme**: edits are saved as a version in the theme's
   history and reach customers only when published, and publishing is the
@@ -1017,7 +1018,7 @@ replaces them.
   product photos, not theme code: it as the 3-pack's main photo, or as an
   extra 360° photo on the product page.
 - **The footer is white and ends on the 3-pack** (owner's idea 6, "Last look",
-  4 Dec 2026; saved as a version, published only at the owner's word): no
+  4 Dec 2026; published at the owner's word): no
   email signup, no cement or seam. One centred group: the 3-pack's card with
   the turning bag, the product's own name and price, "Shop the 3-pack →" in
   the ENTER arrow style, then the owner's black lockup. The bag is Custom
@@ -1025,8 +1026,7 @@ replaces them.
   so it would fetch the 3.7 MB file with every page. On the 3-pack's own page
   the card and link are hidden, so the footer never points at its own page.
 - **The products page opens on the drop** (owner's choice, 9 Dec 2026,
-  mockup 1 "Side by side"; saved as a version, published only at the owner's
-  word): on white, the rugby and the zip hoodie side by side, each a Flip card
+  mockup 1 "Side by side"; published 10 Dec 2026 at the owner's word): on white, the rugby and the zip hoodie side by side, each a Flip card
   (`blocks/bad-era-flip.liquid`, a checkbox with no script) that turns to its
   back when tapped, then the email list ("Get on the list", Horizon's email
   signup). The owner's photo section above the title is kept, switched off.
@@ -1042,8 +1042,8 @@ replaces them.
   load hides the whole logo). At most two darkenings a second; reduced
   motion shows the full lockup, still.
 - **The home page opens on the landing** (owner's choice, 9 Dec 2026, mockup
-  1 "Swipe"; saved as a version with the drop, published only at the owner's
-  word): `sections/bad-era-landing.liquid` + `assets/bad-era-landing.js`.
+  1 "Swipe"; published with the drop on 10 Dec 2026 at the owner's word):
+  `sections/bad-era-landing.liquid` + `assets/bad-era-landing.js`.
   The owner's slides (each a photo, a video, or both, chosen in the theme
   editor), one to a screen on a phone and three across on a computer, under
   the flickering lockup and ENTER. It turns by itself; a video stays until it
