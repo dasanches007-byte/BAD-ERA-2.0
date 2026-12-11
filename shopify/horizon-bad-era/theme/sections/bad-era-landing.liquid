@@ -61,7 +61,6 @@
 
   assign logo = section.settings.logo
   assign logo_alt = logo.alt | default: shop.name
-  assign total = count | prepend: '0' | slice: -2, 2
 -%}
 
 <script src="{{ 'bad-era-landing.js' | asset_url }}" type="module" fetchpriority="low"></script>
@@ -185,9 +184,6 @@
 
   {%- if count > 0 -%}
     <div class="bad-era-landing__hud">
-      <p class="bad-era-landing__count" aria-hidden="true">
-        <b ref="current">01</b> <span>/ {{ total }}</span>
-      </p>
       <div class="bad-era-landing__ticks" aria-hidden="true">
         {%- for block in section.blocks -%}
           <i ref="ticks[]" {% if forloop.first %}class="is-on"{% endif %}></i>

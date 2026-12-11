@@ -364,12 +364,12 @@ button.shopify-payment-button__button--unbranded {
    one at a time or three side by side on a computer (a setting), under
    the logo and ENTER, inside the seam.
    sections/bad-era-landing.liquid holds the markup and its settings, and
-   assets/bad-era-landing.js the turning, the numbers and the videos. The row
+   assets/bad-era-landing.js the turning, the ticks and the videos. The row
    is a native scroll-snap row, so it swipes before any script loads.
 
    It fills the screen under the announcement bar (the same sum the entry
    hero used), and the see-through menu row lies over its top. The shade
-   keeps the menu, logo and numbers legible on any photo; decoration never
+   keeps the menu, logo and ticks legible on any photo; decoration never
    takes a touch, so a swipe anywhere on the photos turns them. */
 .bad-era-landing {
   --bad-era-landing-gap: 0px;
@@ -528,8 +528,9 @@ button.shopify-payment-button__button--unbranded {
   }
 }
 
-/* Where you are, and the buttons: numbers on the left, ticks in the middle,
-   pause (and the arrows on a computer) on the right. */
+/* Where you are, and the buttons: ticks in the middle, pause (and the
+   arrows on a computer) on the right. The slide numbers (01 / 04) were
+   taken out at the owner's word, 11 Dec 2026. */
 .bad-era-landing__hud {
   position: absolute;
   inset-inline: 0;
@@ -541,21 +542,6 @@ button.shopify-payment-button__button--unbranded {
   min-height: 2.75rem;
   padding-inline: calc(var(--bad-era-landing-inset) + 1rem);
   pointer-events: none;
-}
-
-.bad-era-landing__count {
-  grid-column: 1;
-  margin: 0;
-  font-family: var(--font-body--family);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.14em;
-  font-variant-numeric: tabular-nums;
-}
-
-.bad-era-landing__count span {
-  opacity: 0.55;
 }
 
 .bad-era-landing__ticks {
@@ -627,8 +613,7 @@ button.shopify-payment-button__button--unbranded {
 
 /* Each part shows only where there is somewhere to go (data-moves) or
    something moving by itself (data-pause): one slide on a phone, or three
-   or fewer on a computer, stand still with no numbers or arrows. */
-.bad-era-landing__count,
+   or fewer on a computer, stand still with no ticks or arrows. */
 .bad-era-landing__ticks,
 .bad-era-landing__arrow,
 .bad-era-landing__toggle {
@@ -636,10 +621,6 @@ button.shopify-payment-button__button--unbranded {
 }
 
 @media screen and (max-width: 749px) {
-  .bad-era-landing[data-moves~='phone'] .bad-era-landing__count {
-    display: block;
-  }
-
   .bad-era-landing[data-moves~='phone'] .bad-era-landing__ticks {
     display: flex;
   }
@@ -665,10 +646,6 @@ button.shopify-payment-button__button--unbranded {
 
   .bad-era-landing__hud {
     padding-inline: calc(var(--bad-era-landing-inset) + 1.5rem);
-  }
-
-  .bad-era-landing[data-moves~='desktop'] .bad-era-landing__count {
-    display: block;
   }
 
   .bad-era-landing[data-moves~='desktop'] .bad-era-landing__ticks {

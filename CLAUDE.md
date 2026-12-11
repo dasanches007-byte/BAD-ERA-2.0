@@ -998,7 +998,10 @@ replaces them.
   the working copy byte for byte from its live content (GraphQL), check the
   md5 against that content, commit and publish (done 2 Dec 2026 for the
   products page). Never a retyped or near copy, which would overwrite the
-  owner's file on publish.
+  owner's file on publish. If the change is to that same file, publish their
+  file byte for byte first, then make the change on top of it and publish
+  again (done 11 Dec 2026 for the home page). This overwrites nothing of
+  theirs, so `force` is never needed.
 - **Same rules as the site:** the logos are the uploaded images, never
   typeset; no colour in the design; social links empty until the owner gives
   them; no shipping promise the made-to-order lead time cannot keep.
@@ -1056,7 +1059,9 @@ replaces them.
   home page no longer hides. The entry hero is kept, switched off. The owner
   picked their own slides in the theme editor and keeps four ("6 is too
   much", 11 Dec 2026): the night-street video, then three of their photos;
-  `tools/build_index.py` carries them. The theme
+  `tools/build_index.py` carries them. No slide numbers (taken out at the
+  owner's word, 11 Dec 2026): the ticks show the place. The four slides, full
+  screen and no numbers were published on 11 Dec 2026 at the owner's word. The theme
   screenshot freezes motion, so the script is tested locally against pages
   that mirror the section's markup with Horizon's `component.js`. Scripts
   sent through `theme_bash` must not contain `||` (the store's network filter

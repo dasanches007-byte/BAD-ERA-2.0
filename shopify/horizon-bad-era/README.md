@@ -45,7 +45,7 @@ are kept here, in `theme/`, at the paths they have in the theme.
 | `sections/header-group.json` | Announcement "Limited drops. Quality over quantity."; uppercase menu; no country/language pickers; header transparent over the home hero |
 | `sections/footer-group.json` | White footer (owner's idea 6, 4 Dec 2026) that ends every page but the entry page on the 3-pack: the turning bag, the product's own name and price, "Shop the 3-pack →", then the owner's black BAD ERA lockup; a hairline above the copyright and policies. No email signup. Social links EMPTY (the owner's to give), no "Powered by Shopify" |
 | `templates/index.json` | The landing (the owner's photos and videos to swipe through, the flickering lockup and "ENTER →" on top) → the drop, as the products page opens → Featured drops on white, three across on a computer and one per row on a phone → the footer. The entry hero (the owner's photograph, the lockup, ENTER, seam) and the 3-pack slab are kept, switched off |
-| `sections/bad-era-landing.liquid` | New. The landing: slides (each a photo, a video, or both) the owner adds, removes and orders in the theme editor; one at a time on a phone and, on a computer, one at a time across the whole screen or three side by side (the "On a computer" setting; full screen is the default); turns by itself, with numbers, ticks, a pause button and, on a computer, arrows. Logo, ENTER label and link, turning, seconds and the computer layout are settings |
+| `sections/bad-era-landing.liquid` | New. The landing: slides (each a photo, a video, or both) the owner adds, removes and orders in the theme editor; one at a time on a phone and, on a computer, one at a time across the whole screen or three side by side (the "On a computer" setting; full screen is the default); turns by itself, with ticks (no slide numbers), a pause button and, on a computer, arrows. Logo, ENTER label and link, turning, seconds and the computer layout are settings |
 | `assets/bad-era-landing.js` | New. The landing's script (Horizon's `Component`): the numbers, arrows and turning; videos load as they come near, restart each time they come into view and play only while seen; pause stops everything that moves |
 | `templates/collection.json` | The products page: the drop on white (the rugby and the zip hoodie, each a Flip card, then the email list for new drops and discounts) → the collection title over the owner's video → filters and the grid on white. The owner's black-and-white photo section is kept, switched off |
 | `blocks/bad-era-flip.liquid` | New. Flip card: a piece's front photo that turns to its back when tapped, clicked or toggled with the space bar. A checkbox, no script; both photos are image pickers. Its styles are in `bad-era.css` |
@@ -199,7 +199,15 @@ showed three side by side, to keep tall phone photos whole. A computer now
 shows one slide at a time across the whole screen, the default of a new
 setting, "On a computer" (`desktop_layout`: `one` or `three`). A wide screen
 shows the middle band of a tall photo, so a focal point set on the photo in
-the editor decides what stays in view.
+the editor decides what stays in view. The owner then asked for the slide
+numbers (01 / 04) to go, and they went; the ticks show the place. The four
+slides, full screen on a computer and no numbers were published together on
+11 Dec 2026 at the owner's word. Shopify refused the first try
+(`changed_on_shopify`): the owner had saved the home page in the editor after
+the working copy was made. So it went live in two steps that overwrite nothing
+of theirs. First their saved file was published byte for byte, with the
+numberless landing. Then the cut to four slides was made on top of it and
+published.
 
 **The products page photo, 2 Dec 2026 (owner's request).** Centred, the
 tall photograph showed only the chin across the wide slab on a computer. The

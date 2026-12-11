@@ -7,7 +7,7 @@ import { Component } from '@theme/component';
  * setting, read from data-per-view-desktop).
  *
  * The slides are a native scroll-snap row, so they swipe without this file.
- * This adds what needs script: the numbers and ticks, the arrows, turning by
+ * This adds what needs script: the ticks, the arrows, turning by
  * itself, and videos that load as they come near, start from the beginning
  * each time they come into view, and play only while seen.
  *
@@ -23,7 +23,6 @@ import { Component } from '@theme/component';
  * @property {HTMLElement[]} [slides]
  * @property {HTMLVideoElement[]} [videos]
  * @property {HTMLElement[]} [ticks]
- * @property {HTMLElement} [current]
  * @property {HTMLButtonElement} [toggle]
  * @property {HTMLButtonElement} [previous]
  * @property {HTMLButtonElement} [next]
@@ -262,7 +261,6 @@ class BadEraLandingComponent extends Component {
       this.#index = index;
       this.#shownAt = Date.now();
     }
-    if (this.refs.current) this.refs.current.textContent = String(index + 1).padStart(2, '0');
     this.refs.ticks?.forEach((tick, k) => tick.classList.toggle('is-on', k >= index && k < index + perView));
 
     // The slides in view and the one after them start loading their videos now.
