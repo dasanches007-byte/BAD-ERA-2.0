@@ -361,7 +361,8 @@ button.shopify-payment-button__button--unbranded {
 /* --- The landing -----------------------------------------------------------
    The home page's first screen (owner's choice, 9 Dec 2026: mockup 1,
    "Swipe"): the owner's photos and videos, one to a screen on a phone and
-   three across on a computer, under the logo and ENTER, inside the seam.
+   one at a time or three side by side on a computer (a setting), under
+   the logo and ENTER, inside the seam.
    sections/bad-era-landing.liquid holds the markup and its settings, and
    assets/bad-era-landing.js the turning, the numbers and the videos. The row
    is a native scroll-snap row, so it swipes before any script loads.
@@ -650,8 +651,12 @@ button.shopify-payment-button__button--unbranded {
 
 @media screen and (min-width: 750px) {
   .bad-era-landing {
+    --bad-era-landing-per-view: var(--bad-era-landing-desktop, 1);
+  }
+
+  /* Three side by side keep a hairline between them. */
+  .bad-era-landing:not([data-per-view-desktop='1']) {
     --bad-era-landing-gap: 3px;
-    --bad-era-landing-per-view: min(3, var(--bad-era-landing-count, 1));
   }
 
   .bad-era-landing__logo {

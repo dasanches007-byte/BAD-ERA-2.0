@@ -2,7 +2,9 @@ import { Component } from '@theme/component';
 
 /**
  * BAD ERA landing (sections/bad-era-landing.liquid): the owner's photos and
- * videos, one to a screen on a phone and three across on a computer.
+ * videos, one at a time on a phone and, on a computer, one at a time across
+ * the whole screen or three side by side (the section's "On a computer"
+ * setting, read from data-per-view-desktop).
  *
  * The slides are a native scroll-snap row, so they swipe without this file.
  * This adds what needs script: the numbers and ticks, the arrows, turning by
@@ -72,7 +74,9 @@ class BadEraLandingComponent extends Component {
   }
 
   get #perView() {
-    return this.#wide.matches ? Math.min(3, this.#slides.length) : 1;
+    if (!this.#wide.matches) return 1;
+    const desktop = Number(this.dataset.perViewDesktop);
+    return Math.max(1, Math.min(this.#slides.length, desktop > 0 ? desktop : 1));
   }
 
   get #last() {

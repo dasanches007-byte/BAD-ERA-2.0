@@ -1045,7 +1045,9 @@ replaces them.
   1 "Swipe"; published with the drop on 10 Dec 2026 at the owner's word):
   `sections/bad-era-landing.liquid` + `assets/bad-era-landing.js`.
   The owner's slides (each a photo, a video, or both, chosen in the theme
-  editor), one to a screen on a phone and three across on a computer, under
+  editor), one at a time on a phone and, on a computer, one at a time across
+  the whole screen (owner's wish, 11 Dec 2026; three side by side is the
+  section's "On a computer" setting), under
   the flickering lockup and ENTER. It turns by itself; a video stays until it
   has played through; a touch or keyboard focus holds it; the pause button
   (WCAG 2.2.2) stops the turning, the videos and the flicker; reduced motion

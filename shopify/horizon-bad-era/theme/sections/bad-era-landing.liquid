@@ -1,10 +1,11 @@
 {% comment %}
   Section contract.
   The BAD ERA landing (owner's choice, 9 Dec 2026: mockup 1, "Swipe"). The
-  owner's photos and videos fill the first screen, one to a screen on a phone
-  and three across on a computer. Visitors swipe, or use the arrows on a
-  computer; it turns by itself until someone touches it, and the pause button
-  stops everything that moves (the turning, the videos, the logo's flicker).
+  owner's photos and videos fill the first screen, one at a time on a phone
+  and, on a computer, one at a time across the whole screen (the default) or
+  three side by side. Visitors swipe, or use the arrows on a computer; it
+  turns by itself until someone touches it, and the pause button stops
+  everything that moves (the turning, the videos, the logo's flicker).
   The logo and ENTER stay on top, inside the stitched seam. With no link
   chosen, ENTER goes down the page to the next section.
   Styles: assets/bad-era.css ("The landing"). Behaviour: assets/bad-era-landing.js.
@@ -15,7 +16,13 @@
 
 {%- liquid
   assign count = section.blocks.size
-  assign per_view_desktop = count | at_most: 3 | at_least: 1
+
+  # On a computer: one slide at a time across the whole screen (the owner's
+  # wish, 11 Dec 2026, and the default), or three side by side.
+  assign per_view_desktop = 1
+  if section.settings.desktop_layout == 'three'
+    assign per_view_desktop = count | at_most: 3 | at_least: 1
+  endif
   assign desktop_vw = 100.0 | divided_by: per_view_desktop | ceil
   assign sizes = '(min-width: 750px) ' | append: desktop_vw | append: 'vw, 100vw'
   assign widths = '390, 600, 780, 1000, 1200, 1600, 2000'
@@ -24,7 +31,7 @@
   if count > 1
     assign moves = 'phone'
   endif
-  if count > 3
+  if count > per_view_desktop
     assign moves = moves | append: ' desktop'
   endif
 
@@ -65,7 +72,8 @@
   data-pause="{{ pause | strip }}"
   data-autoplay="{{ section.settings.autoplay }}"
   data-seconds="{{ section.settings.seconds }}"
-  style="--bad-era-landing-count: {{ count | at_least: 1 }};"
+  data-per-view-desktop="{{ per_view_desktop }}"
+  style="--bad-era-landing-desktop: {{ per_view_desktop }};"
 >
   <div
     class="bad-era-landing__track"
@@ -273,6 +281,23 @@
       "default": 5,
       "info": "A video stays until it has played once.",
       "visible_if": "{{ section.settings.autoplay }}"
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "On a computer",
+      "options": [
+        {
+          "value": "one",
+          "label": "One slide, full screen"
+        },
+        {
+          "value": "three",
+          "label": "Three side by side"
+        }
+      ],
+      "default": "one",
+      "info": "A wide screen shows the middle of a tall photo. Set a focal point on the photo to choose what stays in view."
     }
   ],
   "blocks": [
