@@ -1051,7 +1051,10 @@ replaces them.
   (WCAG 2.2.2) stops the turning, the videos and the flicker; reduced motion
   starts it paused. ENTER goes down the page. Below it: the drop (the products
   page's section, copied), Featured drops on white, then the footer, which the
-  home page no longer hides. The entry hero is kept, switched off. The theme
+  home page no longer hides. The entry hero is kept, switched off. The owner
+  picked their own slides in the theme editor and keeps four ("6 is too
+  much", 11 Dec 2026): the night-street video, then three of their photos;
+  `tools/build_index.py` carries them. The theme
   screenshot freezes motion, so the script is tested locally against pages
   that mirror the section's markup with Horizon's `component.js`. Scripts
   sent through `theme_bash` must not contain `||` (the store's network filter

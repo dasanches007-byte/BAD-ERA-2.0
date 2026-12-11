@@ -189,7 +189,11 @@ was driven in a real browser against pages that mirror the section's markup,
 with Horizon's own `component.js` (30 checks: turning, video timing, restart,
 pause, keyboard hold, reduced motion, few slides); the theme's screenshots
 freeze motion. `tools/validate.py` now checks a section's own blocks (the
-slides) and `max_blocks`.
+slides) and `max_blocks`. On 10–11 Dec the owner picked their own photos for
+the slides in the theme editor, then asked for four ("6 is too much",
+11 Dec 2026): the night-street video and three of the owner's photos. That was
+done on the owner's live file, copied byte for byte into the working copy
+first, so their choices were kept; the generator carries the four.
 
 **The products page photo, 2 Dec 2026 (owner's request).** Centred, the
 tall photograph showed only the chin across the wide slab on a computer. The

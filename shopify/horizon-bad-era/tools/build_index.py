@@ -88,10 +88,12 @@ pl["settings"].update({"collection": "shop-all", "columns": 3, "mobile_columns":
 
 # The landing (owner's choice, 9 Dec 2026: mockup 1, "Swipe";
 # sections/bad-era-landing.liquid). The owner chooses the photos and videos in
-# the theme editor; these are the owner's own, as a start: the night-street
-# video the entry page plays on a phone today, then the five photos of the
-# mockup. The car photo is a copy trimmed of the black bands baked into the
-# original file (uploaded 9 Dec 2026); the original is left in Files.
+# the theme editor. These are the owner's own choices, carried over from the
+# live theme: the night-street video, then three photos the owner uploaded and
+# picked (theme editor, 11 Dec 2026), kept to the first four at the owner's
+# word ("6 is too much", 11 Dec 2026). The block keys still carry the names of
+# the stand-ins they first held. The trimmed car photo uploaded for the first
+# version (bad-era-world-car-dog-night-crop.jpg) stays in Files, unused.
 def slide(image=None, video=None):
     s = {}
     if image: s["image"] = f"shopify://shop_images/{image}"
@@ -100,11 +102,9 @@ def slide(image=None, video=None):
 
 slides = {
  "slide_street_video": slide(video="copy_00A6DCE9-8F85-4855-8843-EE559BB7A7E7.mov"),
- "slide_car_dog": slide("bad-era-world-car-dog-night-crop.jpg"),
- "slide_after_hours": slide("bad-era-after-hours-tee-look.png"),
- "slide_prelaunch": slide("bad-era-prelaunch-tee-editorial.jpg"),
- "slide_friends": slide("bad-era-world-night-with-friends.png"),
- "slide_portrait": slide("IMG_9779.jpg"),
+ "slide_car_dog": slide("90F4A3DA-9D69-4D11-B2E3-B934A31F3557.png"),
+ "slide_after_hours": slide("7F896197-BCB1-41F1-88EA-9C342A149AF6.png"),
+ "slide_prelaunch": slide("1A805A59-FF9A-49AF-AA8F-785DCEA9D18B.png"),
 }
 landing = {
  "type": "bad-era-landing", "name": "BAD ERA landing",

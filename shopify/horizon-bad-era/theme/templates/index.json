@@ -22,31 +22,19 @@
         "slide_car_dog": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/bad-era-world-car-dog-night-crop.jpg"
+            "image": "shopify://shop_images/90F4A3DA-9D69-4D11-B2E3-B934A31F3557.png"
           }
         },
         "slide_after_hours": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/bad-era-after-hours-tee-look.png"
+            "image": "shopify://shop_images/7F896197-BCB1-41F1-88EA-9C342A149AF6.png"
           }
         },
         "slide_prelaunch": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/bad-era-prelaunch-tee-editorial.jpg"
-          }
-        },
-        "slide_friends": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/bad-era-world-night-with-friends.png"
-          }
-        },
-        "slide_portrait": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/IMG_9779.jpg"
+            "image": "shopify://shop_images/1A805A59-FF9A-49AF-AA8F-785DCEA9D18B.png"
           }
         }
       },
@@ -54,9 +42,7 @@
         "slide_street_video",
         "slide_car_dog",
         "slide_after_hours",
-        "slide_prelaunch",
-        "slide_friends",
-        "slide_portrait"
+        "slide_prelaunch"
       ],
       "settings": {
         "logo": "shopify://shop_images/bad-era-primary-white.png",
